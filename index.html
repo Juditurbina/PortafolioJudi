@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portafolio · Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+
+    /* ══════════════════════════════
+       RESET & BASE
+    ══════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #f5f0e8;
+      color: #1a1a1a;
+    }
+
+    /* ══════════════════════════════
+       PORTADA
+    ══════════════════════════════ */
+    .cover {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #e8ddd0 0%, #ddd0be 40%, #cfdec6 80%, #c4d6b8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Textura de puntos sutiles */
+    .cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    /* Círculo decorativo fondo */
+    .cover::after {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.07);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .cover-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+    }
+
+    /* Etiqueta "portafolio" pequeña */
+    .label-small {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #8c6f55;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Título grande */
+    .cover-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 9vw, 5.5rem);
+      font-weight: 300;
+      color: #3b2a1a;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+    }
+
+    .cover-title em {
+      font-style: italic;
+      color: #5c7a44;
+    }
+
+    /* Especialidad */
+    .cover-specialty {
+      margin-top: 1.2rem;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7a6252;
+    }
+
+    /* Línea divisora */
+    .cover-rule {
+      width: 40px;
+      height: 1px;
+      background: rgba(92,67,51,0.3);
+      margin: 2rem auto;
+    }
+
+    /* By Judit */
+    .cover-by {
+      font-size: 0.85rem;
+      color: #9a8070;
+      letter-spacing: 0.08em;
+    }
+    .cover-by strong {
+      color: #5c4a35;
+      font-weight: 600;
+    }
+
+    /* Redes sociales */
+    .social-row {
+      margin-top: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #7a6252;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 0.45rem 1rem;
+      border: 1px solid rgba(92,67,51,0.25);
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      background: rgba(255,255,255,0.4);
+    }
+
+    .social-link:hover {
+      background: rgba(255,255,255,0.7);
+      color: #3b2a1a;
+      border-color: rgba(92,67,51,0.4);
+    }
+
+    .social-link svg {
+      flex-shrink: 0;
+    }
+
+    /* Plantas decorativas portada */
+    .plant-cover {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .plant-left  { bottom: 0; left: 0; }
+    .plant-right { bottom: 0; right: 0; transform: scaleX(-1); }
+    .plant-top-r { top: 1rem; right: 1.5rem; opacity: 0.4; }
+
+    /* ══════════════════════════════
+       SECCIÓN TAREAS
+    ══════════════════════════════ */
+    .tasks-section {
+      background: #f0ebe0;
+      padding: 4rem 2rem 5rem;
+    }
+
+    .tasks-header {
+      text-align: center;
+      margin-bottom: 2.8rem;
+    }
+
+    .tasks-header p {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8c6f55;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .tasks-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: #2a1f14;
+    }
+
+    /* Grid de cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.4rem;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    /* Card */
+    .task-card {
+      background: #faf8f3;
+      border: 1px solid #e0d8cc;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .task-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(74,55,40,0.12);
+    }
+
+    /* Imagen */
+    .card-img {
+      position: relative;
+      height: 180px;
+      background: linear-gradient(135deg, #d6e4c8, #c8d8b0);
+      overflow: hidden;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .task-card:hover .card-img img {
+      transform: scale(1.06);
+    }
+
+    .card-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #d4e2c4, #e8d8c0);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 0.8rem;
+      left: 0.8rem;
+      background: rgba(255,255,255,0.9);
+      color: #5c4a35;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    /* Cuerpo */
+    .card-body {
+      padding: 1.3rem 1.4rem 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      color: #1a1a1a;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #2a1f14;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: #555;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    /* Botón centrado */
+    .card-footer {
+      margin-top: 1.2rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-ver {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #fff;
+      background: #5c4a35;
+      border: none;
+      padding: 0.55rem 1.4rem;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-ver:hover {
+      background: #4a3728;
+      transform: scale(1.04);
+    }
+
+    .btn-ver svg {
+      transition: transform 0.2s;
+    }
+    .btn-ver:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      background: #2e2118;
+      color: rgba(255,255,255,0.45);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .footer-school {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #c8d8b0;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-specialty {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-name {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-divider {
+      width: 32px;
+      height: 1px;
+      background: rgba(255,255,255,0.15);
+      margin: 1rem auto;
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 580px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .social-row { flex-direction: column; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ══════════ PORTADA ══════════ -->
+  <section class="cover">
+
+    <!-- Plantas SVG -->
+    <div class="plant-cover plant-left">
+      <svg width="180" height="260" viewBox="0 0 180 260" fill="none">
+        <path d="M55 260 C55 225 52 195 48 168 C44 141 40 112 46 85" stroke="#7a8f68" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M48 168 C22 155 7 133 13 111 C19 89 38 100 48 123 C52 132 51 152 48 168Z" fill="#6b7c5a" opacity="0.7"/>
+        <path d="M48 148 C72 136 88 114 80 92 C72 70 53 82 48 106 C44 116 45 134 48 148Z" fill="#7a8f68" opacity="0.65"/>
+        <path d="M48 118 C26 107 13 87 19 69 C25 51 42 62 48 83 C51 92 50 108 48 118Z" fill="#8fa07c" opacity="0.6"/>
+        <path d="M48 85 C37 72 36 54 43 42 C48 33 54 45 48 85Z" fill="#6b7c5a" opacity="0.8"/>
+        <path d="M50 210 C70 194 88 180 100 163" stroke="#7a8f68" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M100 163 C115 147 109 127 96 133 C83 139 84 152 100 163Z" fill="#8fa07c" opacity="0.55"/>
+        <path d="M50 238 C30 224 14 210 6 192" stroke="#6b7c5a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <path d="M6 192 C-8 175 0 155 13 163 C26 171 23 186 6 192Z" fill="#7a8f68" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <div class="plant-cover plant-right">
+      <svg width="180" height="260" viewBox="0 0 180 260" fill="none">
+        <path d="M55 260 C55 225 52 195 48 168 C44 141 40 112 46 85" stroke="#7a8f68" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M48 168 C22 155 7 133 13 111 C19 89 38 100 48 123 C52 132 51 152 48 168Z" fill="#6b7c5a" opacity="0.7"/>
+        <path d="M48 148 C72 136 88 114 80 92 C72 70 53 82 48 106 C44 116 45 134 48 148Z" fill="#7a8f68" opacity="0.65"/>
+        <path d="M48 118 C26 107 13 87 19 69 C25 51 42 62 48 83 C51 92 50 108 48 118Z" fill="#8fa07c" opacity="0.6"/>
+        <path d="M48 85 C37 72 36 54 43 42 C48 33 54 45 48 85Z" fill="#6b7c5a" opacity="0.8"/>
+        <path d="M50 210 C70 194 88 180 100 163" stroke="#7a8f68" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M100 163 C115 147 109 127 96 133 C83 139 84 152 100 163Z" fill="#8fa07c" opacity="0.55"/>
+      </svg>
+    </div>
+
+    <div class="plant-cover plant-top-r">
+      <svg width="70" height="80" viewBox="0 0 70 80" fill="none">
+        <path d="M35 75 C35 55 33 38 30 22" stroke="#8fa07c" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <path d="M30 22 C16 8 8 12 12 26 C16 38 26 36 30 22Z" fill="#7a8f68" opacity="0.6"/>
+        <path d="M30 42 C44 29 48 14 40 6 C32 -2 25 12 30 42Z" fill="#8fa07c" opacity="0.55"/>
+      </svg>
+    </div>
+
+    <!-- Contenido -->
+    <div class="cover-inner">
+      <span class="label-small">Portafolio</span>
+
+      <h1 class="cover-title">
+        Cultura<br><em>Digital 2</em>
+      </h1>
+
+      <p class="cover-specialty">Inteligencia Artificial</p>
+
+      <div class="cover-rule"></div>
+
+      <p class="cover-by">by <strong>Judit</strong></p>
+
+      <!-- Redes sociales -->
+      <div class="social-row">
+        <a target="_blank" href="https://www.facebook.com/Judit Urbina" class="social-link">
+          <!-- Facebook icon -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+          Facebook
+        </a>
+        <a target="_blank" href="https://www.instagram.com/judit.urb" class="social-link">
+          <!-- Instagram icon -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+          </svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════ TAREAS ══════════ -->
+  <section class="tasks-section">
+    <div class="tasks-header">
+      <p>✦ Actividades del semestre</p>
+      <h2>Mis tareas</h2>
+    </div>
+
+    <div class="card-grid">
+
+      <!-- CARD 1 -->
+      <article class="task-card">
+        <div class="card-img">
+            <img src="imagenes/tim.jpg" width= "100%" 
+          /div>
+          <!-- <img src="imagen1.jpg" alt="Tarea 1"> -->
+          <span class="card-badge">Tarea 01</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">El padre del internet</h3>
+          <p class="card-desc">Tim Bernes Lee es considerador el padre del internet, creador de la WWW</p>
+          <div class="card-footer">
+            <a href="tarea1.html" class="btn-ver">
+              Ver tarea
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="task-card">
+        <div class="card-img">
+          <img src= "imagenes/lenguajes.jpg" width="100%"
+          /div>
+          <span class="card-badge">Tarea 02</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Lenguajes de diseño y programación</h3>
+          <p class="card-desc">Existen diferentes lenguajes como cada uno con un enfoque especifico, existen lenguaje de diseño y maquetación y lenguajes de programación</p>
+          <div class="card-footer">
+            <a href="tarea2.html" class="btn-ver">
+              Ver tarea
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="task-card">
+        <div class="card-img">
+         <img src= "imagenes/html.jpg" width="100%"
+         /div>
+          <span class="card-badge">Tarea 03</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">guía para aprender html 5 </h3>
+          <p class="card-desc">HTML es el primer lenguaje que todo programador aprende. No necesitas experiencia previa, solo ganas de aprender. Aquí te explico todo desde cero, como si fuera la primera vez que abres una computadora para programar.</p>
+          <div class="card-footer">
+            <a href="tarea3.html" class="btn-ver">
+              Ver tarea
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="task-card">
+        <div class="card-img">
+          <img src= "imagenes/css.jpg" width="100%"
+          /div>
+          <span class="card-badge">Tarea 04</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Guía para aprender css 3 </h3>
+          <p class="card-desc">Si HTML es el esqueleto de una pagina web, CSS es su ropa, su color y su personalidad. Sin CSS, todas las paginas se verian iguales: texto negro sobre fondo blanco. Con CSS tu decides exactamente como se ve cada elemento de tu pagina.</p>
+          <div class="card-footer">
+            <a href="tarea4.html" class="btn-ver">
+              Ver tarea
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="task-card">
+        <div class="card-img">
+          <img src= "imagenes/htmlcss.jpg" width="100%"
+          /div>
+          <span class="card-badge">Tarea 05</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">practica con html y css</h3>
+          <p class="card-desc">En esta practica se hace uso de la estructura basica de html y css, para famirializarse con la estructura del codigo</p>
+          <div class="card-footer">
+            <a href="https://juditurbina.github.io/practicahtml/" class="btn-ver">
+              Ver tarea
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="task-card">
+        <div class="card-img">
+          <img src="imagenes/phyton.jpg" width="100%"
+          /div>
+          <span class="card-badge">Tarea 06</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Conceptos generales de phyton</h3>
+          <p class="card-desc">Imagina que quieres darle instrucciones a una computadora, pero en lugar de hablarle en binario le hablas en algo parecido al inglés. Eso es Python</p>
+          <div class="card-footer">
+            <a href="tarea6.html" class="btn-ver">
+              Ver tarea
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 7 -->
+      <article class="task-card">
+        <div class="card-img">
+          <img src="imagenes/arduino.jpg" width="100%"
+          /div>
+          <span class="card-badge">Tarea 06</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Componentes de arduino</h3>
+          <p class="card-desc">Arduino es una plataforma de electrónica de código abierto que combina hardware y software. Conoce cada uno de sus componentes físicos, para qué sirven y cómo usarlos.</p>
+          <div class="card-footer">
+            <a href="tarea6.html" class="btn-ver">
+              Ver tarea
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <p class="footer-school">Centro de Bachillerato Tecnológico Industrial y de Servicios No. 144</p>
+    <p class="footer-specialty">Especialidad · Inteligencia Artificial</p>
+    <div class="footer-divider"></div>
+    <p class="footer-name">Judit Urbina Estrada &nbsp;·&nbsp; 2026</p>
+    <p class="footer-name" style="margin-top:0.3rem;">Profesor: Chirino Balcázar Jordy de Jesús</p>
+  </footer>
+
+</body>
+</html>

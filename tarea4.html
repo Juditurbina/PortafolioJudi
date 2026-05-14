@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tarea 04 · Guía para aprender CSS3</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --beige: #f0ebe0; --cream: #faf8f3;
+      --brown: #5c4a35; --brown-dark: #3b2a1a; --brown-light: #8c6f55;
+      --green: #7a8f68; --green-light: #c4d6b8; --green-mid: #6b7c5a;
+      --text: #2a1f14; --text-soft: #7a6252;
+    }
+    body { font-family: 'Nunito', sans-serif; background: var(--beige); color: var(--text); }
+    .back-btn { position: fixed; top: 1.4rem; left: 1.4rem; z-index: 100; display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; color: var(--brown); background: rgba(250,248,243,0.88); border: 1px solid rgba(92,74,53,0.2); padding: 0.5rem 1rem 0.5rem 0.8rem; border-radius: 999px; text-decoration: none; backdrop-filter: blur(8px); box-shadow: 0 4px 18px rgba(58,42,26,0.1); transition: background 0.2s, transform 0.15s; }
+    .back-btn:hover { background: #fff; transform: translateX(-3px); }
+    .back-btn svg { transition: transform 0.2s; }
+    .back-btn:hover svg { transform: translateX(-2px); }
+    .hero { min-height: 88vh; background: linear-gradient(150deg, #0e1a24 0%, #162230 45%, #1e3a30 80%, #284a38 100%); display: grid; grid-template-rows: 1fr auto; position: relative; overflow: hidden; padding: 5rem 2rem 3rem; }
+    .hero::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,0.03) 60px); pointer-events: none; }
+    .hero-circle { position: absolute; width: 700px; height: 700px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.05); top: -200px; right: -200px; pointer-events: none; }
+    .hero-circle-2 { position: absolute; width: 400px; height: 400px; border-radius: 50%; border: 1px solid rgba(196,214,184,0.1); bottom: -100px; left: -80px; pointer-events: none; }
+    .hero-bg-text { position: absolute; font-family: 'Cormorant Garamond', serif; font-size: clamp(8rem,22vw,18rem); font-weight: 300; color: rgba(255,255,255,0.03); bottom: -2rem; right: -1rem; line-height: 1; pointer-events: none; user-select: none; letter-spacing: -0.04em; }
+    .hero-inner { position: relative; z-index: 1; max-width: 780px; margin: auto; display: flex; flex-direction: column; justify-content: center; padding-top: 2rem; }
+    .hero-chip { display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-light); border: 1px solid rgba(196,214,184,0.3); background: rgba(196,214,184,0.08); padding: 0.3rem 0.9rem; border-radius: 999px; margin-bottom: 1.8rem; animation: fadeUp 0.7s ease both; }
+    .hero-chip::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--green-light); }
+    .hero-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 0.9rem; animation: fadeUp 0.7s 0.05s ease both; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem,7vw,5rem); font-weight: 300; color: #fff; line-height: 1.1; animation: fadeUp 0.7s 0.1s ease both; }
+    .hero-title em { font-style: italic; color: var(--green-light); }
+    .hero-subtitle { margin-top: 1rem; font-size: 1rem; color: rgba(255,255,255,0.5); font-weight: 300; letter-spacing: 0.04em; animation: fadeUp 0.7s 0.18s ease both; }
+    .hero-rule { width: 48px; height: 2px; background: var(--green-light); margin: 2rem 0; animation: fadeUp 0.7s 0.24s ease both; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; animation: fadeUp 0.7s 0.3s ease both; }
+    .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+    .meta-label { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.3); font-weight: 500; }
+    .meta-value { font-size: 0.82rem; color: rgba(255,255,255,0.65); }
+    .hero-scroll { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.8rem; padding-bottom: 1rem; max-width: 780px; margin: 0 auto; width: 100%; animation: fadeUp 0.7s 0.4s ease both; }
+    .hero-scroll span { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+    .scroll-line-h { flex: 1; height: 1px; background: linear-gradient(to right, rgba(255,255,255,0.15), transparent); }
+    .article-wrap { max-width: 780px; margin: 0 auto; padding: 4rem 2rem 5rem; }
+    .intro-block { background: var(--cream); border-left: 3px solid var(--green); border-radius: 0 12px 12px 0; padding: 1.6rem 1.8rem; margin-bottom: 3rem; }
+    .intro-block p { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: var(--brown-dark); line-height: 1.7; }
+    .section-block { margin-bottom: 2.8rem; }
+    .section-block h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 600; color: var(--brown-dark); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.7rem; }
+    .section-block h2::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .section-block p { font-size: 0.9rem; line-height: 1.85; color: #3a3028; margin-bottom: 0.9rem; }
+    .section-block h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--brown); margin: 1.8rem 0 0.7rem; }
+    .data-card { background: var(--cream); border: 1px solid #e0d8cc; border-radius: 14px; padding: 1.6rem 1.8rem; margin: 1.8rem 0; }
+    .data-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--brown-dark); margin-bottom: 1rem; }
+    .data-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 1rem; }
+    .data-item { display: flex; flex-direction: column; gap: 0.15rem; }
+    .data-label { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brown-light); font-weight: 600; }
+    .data-value { font-size: 0.84rem; color: var(--text); }
+    .tip-box { background: var(--cream); border: 1px solid #e0d8cc; border-left: 3px solid var(--green); border-radius: 0 12px 12px 0; padding: 1.2rem 1.5rem; margin: 1.4rem 0; }
+    .tip-box p { font-size: 0.87rem; line-height: 1.72; color: #3a3028; margin: 0 !important; }
+    .tip-box p + p { margin-top: 0.55rem !important; }
+    .quote-block { background: linear-gradient(135deg, #e8ddd0, #ddefd4); border-radius: 16px; padding: 2rem 2.2rem; margin: 2.2rem 0; position: relative; }
+    .quote-block::before { content: '"'; font-family: 'Cormorant Garamond', serif; font-size: 6rem; color: var(--green-mid); opacity: 0.25; position: absolute; top: -0.5rem; left: 1rem; line-height: 1; }
+    .quote-block p { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; color: var(--brown-dark); line-height: 1.65; position: relative; z-index: 1; margin-bottom: 0.7rem !important; }
+    .quote-author { font-size: 0.72rem !important; font-style: normal !important; color: var(--text-soft) !important; letter-spacing: 0.08em; font-weight: 600 !important; font-family: 'Nunito', sans-serif !important; }
+    .contrib-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
+    .contrib-list li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.88rem; color: #3a3028; line-height: 1.65; }
+    .contrib-list li::before { content: '✦'; color: var(--green-mid); font-size: 0.6rem; margin-top: 0.38rem; flex-shrink: 0; }
+    .code-block { background: #0e1a14; border-radius: 12px; overflow: hidden; margin: 1.4rem 0; border: 1px solid rgba(122,143,104,0.2); }
+    .code-header { background: #142010; padding: 0.55rem 1.2rem; display: flex; align-items: center; gap: 0.45rem; }
+    .code-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #e06c75; } .dot-y { background: #e5c07b; } .dot-g { background: #98c379; }
+    .code-file { font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(196,214,184,0.5); font-family: 'Courier New', monospace; margin-left: 0.4rem; }
+    .code-lang-lbl { margin-left: auto; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(196,214,184,0.4); font-family: 'Courier New', monospace; }
+    .code-body { padding: 1.2rem 1.5rem; font-family: 'Courier New', monospace; font-size: 0.78rem; line-height: 1.9; color: #abb2bf; overflow-x: auto; white-space: pre; }
+    .tag-table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.82rem; }
+    .tag-table th { background: var(--brown); color: #fff; padding: 0.7rem 1rem; text-align: left; font-size: 0.74rem; letter-spacing: 0.05em; }
+    .tag-table th:first-child { border-radius: 10px 0 0 0; } .tag-table th:last-child { border-radius: 0 10px 0 0; }
+    .tag-table td { padding: 0.65rem 1rem; color: var(--text); border-bottom: 1px solid #e8ddd0; vertical-align: top; line-height: 1.6; }
+    .tag-table tr:last-child td { border-bottom: none; }
+    .tag-table tr:nth-child(even) td { background: var(--cream); }
+    .tag-table code { font-family: 'Courier New', monospace; font-size: 0.79rem; background: rgba(92,74,53,0.09); color: var(--brown); padding: 0.1rem 0.35rem; border-radius: 4px; }
+    .ic { font-family: 'Courier New', monospace; font-size: 0.82rem; background: rgba(92,74,53,0.09); color: var(--brown); padding: 0.1rem 0.35rem; border-radius: 4px; }
+    .box-model { background: #0e1a14; border-radius: 12px; padding: 2.2rem; margin: 1.4rem 0; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(122,143,104,0.2); }
+    .bm-margin { background: rgba(229,192,123,0.12); border: 2px dashed rgba(229,192,123,0.45); padding: 1.2rem; border-radius: 6px; position: relative; }
+    .bm-border { background: rgba(97,175,239,0.12); border: 3px solid rgba(97,175,239,0.5); padding: 1rem; border-radius: 4px; position: relative; }
+    .bm-padding { background: rgba(152,195,121,0.12); border: 2px dashed rgba(152,195,121,0.45); padding: 1rem; border-radius: 3px; position: relative; }
+    .bm-content { background: rgba(224,108,117,0.25); border: 2px solid rgba(224,108,117,0.6); padding: 0.8rem 2rem; border-radius: 3px; text-align: center; font-family: 'Courier New', monospace; font-size: 0.78rem; color: #e06c75; font-weight: 600; }
+    .bm-label { position: absolute; top: 0.2rem; left: 0.5rem; font-family: 'Courier New', monospace; font-size: 0.62rem; letter-spacing: 0.06em; }
+    .lbl-m { color: rgba(229,192,123,0.75); } .lbl-b { color: rgba(97,175,239,0.75); } .lbl-p { color: rgba(152,195,121,0.75); }
+    .sep { border: none; border-top: 1px solid #d9cec0; margin: 3rem 0; }
+    footer { background: #2e2118; color: rgba(255,255,255,0.45); padding: 2.5rem 2rem; text-align: center; }
+    .footer-school { font-size: 0.78rem; font-weight: 600; color: var(--green-light); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .footer-specialty { font-size: 0.72rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); margin-bottom: 0.4rem; }
+    .footer-name { font-size: 0.72rem; color: rgba(255,255,255,0.35); letter-spacing: 0.06em; }
+    .footer-divider { width: 32px; height: 1px; background: rgba(255,255,255,0.15); margin: 1rem auto; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media(max-width:600px){ .hero-title{font-size:2.4rem} .data-grid{grid-template-columns:1fr 1fr} }
+  </style>
+</head>
+<body>
+
+<a href="index.html" class="back-btn">
+  <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+  Regresar al portafolio
+</a>
+
+<section class="hero">
+  <div class="hero-circle"></div>
+  <div class="hero-circle-2"></div>
+  <div class="hero-bg-text">CSS</div>
+  <div class="hero-inner">
+    <div class="hero-chip">Tarea 04 &middot; Cultura Digital 2</div>
+    <p class="hero-label">Guia completa para principiantes</p>
+    <h1 class="hero-title">Aprende<br><em>CSS3 desde cero</em></h1>
+    <p class="hero-subtitle">Dale color, forma y vida a tus paginas web</p>
+    <div class="hero-rule"></div>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-label">Nivel</span><span class="meta-value">Principiante</span></div>
+      <div class="meta-item"><span class="meta-label">Lenguaje</span><span class="meta-value">CSS3</span></div>
+      <div class="meta-item"><span class="meta-label">Materia</span><span class="meta-value">Cultura Digital 2 &middot; 2 IA</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Comenzar la guia</span><div class="scroll-line-h"></div></div>
+</section>
+
+<main class="article-wrap">
+
+  <div class="intro-block reveal">
+    <p>Si HTML es el esqueleto de una pagina web, CSS es su ropa, su color y su personalidad. Sin CSS, todas las paginas se verian iguales: texto negro sobre fondo blanco. Con CSS tu decides exactamente como se ve cada elemento de tu pagina.</p>
+  </div>
+
+  <div class="section-block reveal">
+    <h2>Que es CSS y para que sirve</h2>
+    <p>CSS significa <strong>Cascading Style Sheets</strong>, que en espanol se traduce como <strong>"Hojas de Estilo en Cascada"</strong>. Es el lenguaje que le dice al navegador como debe <em>verse</em> cada elemento de tu pagina web: su color, su tamano, su fuente, su posicion, su sombra, su animacion y mucho mas.</p>
+    <p>Piensalo asi: cuando construyes una casa con HTML, tienes las paredes, las puertas y las ventanas. Pero la casa esta gris y sin decorar. CSS es el decorador de interiores que llega despues y le pone los colores a las paredes, escoge los muebles, pone las lamparas y decide como se ve cada cuarto. Sin CSS la casa funciona, pero es fea. Con CSS la vuelves hermosa y con personalidad propia.</p>
+    <div class="tip-box">
+      <p>&#128161; <strong>Por que se llama "en Cascada"?</strong> Porque los estilos se aplican de arriba hacia abajo, como una cascada de agua. Si tienes dos reglas que afectan al mismo elemento, la que este mas abajo en el archivo "gana" y sobreescribe a la anterior. Esto es lo que le da a CSS su nombre y su comportamiento especial.</p>
+    </div>
+    <div class="data-card">
+      <h3>Datos basicos de CSS</h3>
+      <div class="data-grid">
+        <div class="data-item"><span class="data-label">Nombre completo</span><span class="data-value">Cascading Style Sheets</span></div>
+        <div class="data-item"><span class="data-label">Version que usamos</span><span class="data-value">CSS3 (la mas moderna)</span></div>
+        <div class="data-item"><span class="data-label">Creado por</span><span class="data-value">Hakon Wium Lie, W3C, 1996</span></div>
+        <div class="data-item"><span class="data-label">Extension del archivo</span><span class="data-value">.css</span></div>
+        <div class="data-item"><span class="data-label">Necesita compilarse?</span><span class="data-value">No. El navegador lo lee directo.</span></div>
+        <div class="data-item"><span class="data-label">Siempre trabaja con</span><span class="data-value">HTML (no funciona solo)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-block reveal">
+    <h2>Como se escribe CSS &mdash; la sintaxis</h2>
+    <p>Una <strong>regla CSS</strong> siempre tiene la misma forma. Esta compuesta por tres partes que debes aprender de memoria porque las usaras siempre:</p>
+    <ul class="contrib-list">
+      <li><strong>Selector:</strong> le dice a CSS a cual elemento HTML va a dar estilo. Es como apuntar con el dedo y decir "a ti, el titulo, te voy a poner de color cafe".</li>
+      <li><strong>Propiedad:</strong> es el aspecto que quieres cambiar (color, tamano, fuente, margen, posicion, etc.).</li>
+      <li><strong>Valor:</strong> es como quieres que quede ese aspecto (rojo, 16 pixeles, centrado, negrita, etc.).</li>
+    </ul>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Sintaxis CSS</span></div>
+      <div class="code-body"><span style="color:#5c6370;font-style:italic">/* selector { propiedad: valor; } */</span>
+
+<span style="color:#61afef">h1</span> {
+  <span style="color:#e06c75">color</span>: <span style="color:#98c379">brown</span>;            <span style="color:#5c6370;font-style:italic">/* color del texto */</span>
+  <span style="color:#e06c75">font-size</span>: <span style="color:#d19a66">32px</span>;         <span style="color:#5c6370;font-style:italic">/* tamano de la fuente */</span>
+  <span style="color:#e06c75">text-align</span>: <span style="color:#98c379">center</span>;      <span style="color:#5c6370;font-style:italic">/* texto centrado */</span>
+}
+
+<span style="color:#5c6370;font-style:italic">/* Puedes aplicar estilos a varios selectores
+   al mismo tiempo separandolos con coma */</span>
+<span style="color:#61afef">h1</span>, <span style="color:#61afef">h2</span>, <span style="color:#61afef">h3</span> {
+  <span style="color:#e06c75">font-family</span>: <span style="color:#98c379">Georgia, serif</span>;
+  <span style="color:#e06c75">color</span>: <span style="color:#d19a66">#3b2a1a</span>;
+}</div>
+    </div>
+    <div class="tip-box">
+      <p>&#128204; <strong>Las 4 reglas de sintaxis que nunca debes olvidar:</strong></p>
+      <p>1. La propiedad y el valor siempre se separan con dos puntos <span class="ic">:</span></p>
+      <p>2. Cada declaracion termina con punto y coma <span class="ic">;</span> (si se te olvida, ese estilo puede no aplicarse)</p>
+      <p>3. El bloque de declaraciones siempre va entre llaves <span class="ic">{ }</span></p>
+      <p>4. Los comentarios van entre <span class="ic">/* */</span> y el navegador los ignora completamente</p>
+    </div>
+  </div>
+
+  <div class="section-block reveal">
+    <h2>Las 3 formas de agregar CSS a tu pagina</h2>
+    <p>Hay tres maneras de incluir CSS en tu proyecto HTML. Es importante conocerlas todas, pero tambien saber cuando usar cada una:</p>
+    <h3>Forma 1 &mdash; CSS Externo (la mas recomendada)</h3>
+    <p>Creas un archivo separado con extension <span class="ic">.css</span> y lo enlazas en el <span class="ic">&lt;head&gt;</span> de tu HTML. Esta es la mejor practica porque separa la estructura del diseno. Puedes usar el mismo archivo de estilos en todas las paginas de tu sitio web, y si quieres cambiar el diseno lo haces en un solo lugar.</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-file">index.html</span><span class="code-lang-lbl">HTML</span></div>
+      <div class="code-body"><span style="color:#5c6370;font-style:italic">&lt;!-- En el head de tu HTML pones esta sola linea --&gt;</span>
+&lt;<span style="color:#61afef">link</span> <span style="color:#e06c75">rel</span>=<span style="color:#98c379">"stylesheet"</span> <span style="color:#e06c75">href</span>=<span style="color:#98c379">"estilos.css"</span>/&gt;
+
+<span style="color:#5c6370;font-style:italic">&lt;!-- Ventajas:
+  - Un solo archivo CSS para toda tu web
+  - Si cambias el color en el .css, cambia en TODAS las paginas
+  - El codigo queda separado, limpio y organizado
+--&gt;</span></div>
+    </div>
+    <h3>Forma 2 &mdash; CSS Interno</h3>
+    <p>Escribes el CSS dentro del <span class="ic">&lt;head&gt;</span> de tu HTML usando la etiqueta <span class="ic">&lt;style&gt;</span>. Es util cuando aprendes o cuando tienes una sola pagina, pero no es ideal para sitios con varias paginas ya que tendrias que copiar los estilos en cada archivo.</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">CSS Interno</span></div>
+      <div class="code-body">&lt;<span style="color:#61afef">head</span>&gt;
+  &lt;<span style="color:#61afef">style</span>&gt;
+    <span style="color:#61afef">body</span> { <span style="color:#e06c75">background-color</span>: <span style="color:#98c379">beige</span>; }
+    <span style="color:#61afef">h1</span>   { <span style="color:#e06c75">color</span>: <span style="color:#98c379">brown</span>; }
+  &lt;/<span style="color:#61afef">style</span>&gt;
+&lt;/<span style="color:#61afef">head</span>&gt;</div>
+    </div>
+    <h3>Forma 3 &mdash; CSS Inline (evitar en lo posible)</h3>
+    <p>Escribes el estilo directo en el atributo <span class="ic">style=""</span> del elemento HTML. Es la forma menos recomendada para proyectos reales. El problema es que si tienes 50 elementos con ese estilo, tendrias que cambiarlos uno por uno. Solo usalo cuando un elemento necesite un estilo muy especifico y unico.</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">CSS Inline</span></div>
+      <div class="code-body">&lt;<span style="color:#61afef">p</span> <span style="color:#e06c75">style</span>=<span style="color:#98c379">"color: red; font-size: 18px;"</span>&gt;
+  Texto rojo y grande
+&lt;/<span style="color:#61afef">p</span>&gt;</div>
+    </div>
+    <div class="tip-box">
+      <p>&#127942; <strong>Resumen de cuando usar cada forma:</strong></p>
+      <p>Externo: siempre que sea posible. Es el estandar profesional.</p>
+      <p>Interno: cuando aprendes o tienes una sola pagina y quieres hacer pruebas rapidas.</p>
+      <p>Inline: solo en casos muy puntuales donde un elemento necesita un estilo unico e irrepetible.</p>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="section-block reveal">
+    <h2>Los selectores &mdash; a quien le aplico el estilo</h2>
+    <p>El selector es la parte mas importante de una regla CSS porque define <strong>exactamente a cual elemento HTML</strong> se le van a aplicar los estilos. Si usas el selector equivocado, el estilo no aparecera donde quieres.</p>
+    <h3>Selector de etiqueta</h3>
+    <p>Aplica el estilo a <strong>todos</strong> los elementos de ese tipo en la pagina. Si le pones un estilo a <span class="ic">p</span>, absolutamente todos los parrafos de la pagina tendran ese estilo. Es util para definir estilos globales.</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Selectores de etiqueta</span></div>
+      <div class="code-body"><span style="color:#5c6370;font-style:italic">/* Afecta a TODOS los parrafos de la pagina */</span>
+<span style="color:#61afef">p</span> {
+  <span style="color:#e06c75">font-size</span>: <span style="color:#d19a66">16px</span>;
+  <span style="color:#e06c75">color</span>: <span style="color:#d19a66">#3a3028</span>;
+  <span style="color:#e06c75">line-height</span>: <span style="color:#d19a66">1.7</span>;
+}
+<span style="color:#5c6370;font-style:italic">/* Afecta a TODOS los titulos h1 */</span>
+<span style="color:#61afef">h1</span> { <span style="color:#e06c75">font-size</span>: <span style="color:#d19a66">2.5rem</span>; <span style="color:#e06c75">color</span>: <span style="color:#98c379">brown</span>; }
+<span style="color:#5c6370;font-style:italic">/* Afecta a TODOS los enlaces */</span>
+<span style="color:#61afef">a</span>  { <span style="color:#e06c75">color</span>: <span style="color:#98c379">green</span>; <span style="color:#e06c75">text-decoration</span>: <span style="color:#98c379">none</span>; }</div>
+    </div>
+    <h3>Selector de clase &mdash; el mas usado en proyectos reales</h3>
+    <p>Se escribe con un punto <span class="ic">.</span> antes del nombre. Aplica a todos los elementos que tengan ese <span class="ic">class</span>. La gran ventaja es que puedes reutilizar la misma clase en elementos diferentes (un div, un parrafo, un boton) y todos recibiran el mismo estilo. Ademas, un elemento puede tener varias clases al mismo tiempo.</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Selector de clase</span></div>
+      <div class="code-body"><span style="color:#5c6370;font-style:italic">/* En el CSS: el punto . indica que es una clase */</span>
+<span style="color:#61afef">.tarjeta</span> {
+  <span style="color:#e06c75">background</span>: <span style="color:#98c379">white</span>;
+  <span style="color:#e06c75">border-radius</span>: <span style="color:#d19a66">12px</span>;
+  <span style="color:#e06c75">padding</span>: <span style="color:#d19a66">1.5rem</span>;
+  <span style="color:#e06c75">box-shadow</span>: <span style="color:#d19a66">0 4px 12px</span> <span style="color:#98c379">rgba</span>(<span style="color:#d19a66">0,0,0,0.1</span>);
+}
+<span style="color:#61afef">.texto-verde</span>  { <span style="color:#e06c75">color</span>: <span style="color:#d19a66">#7a8f68</span>; }
+<span style="color:#61afef">.centrado</span>      { <span style="color:#e06c75">text-align</span>: <span style="color:#98c379">center</span>; }
+
+<span style="color:#5c6370;font-style:italic">&lt;!-- En el HTML: el atributo class="" --&gt;
+&lt;div class="tarjeta"&gt;Soy una tarjeta&lt;/div&gt;
+&lt;p class="texto-verde centrado"&gt;Verde y centrado&lt;/p&gt;
+&lt;!-- Un elemento puede tener varias clases a la vez --&gt;</span></div>
+    </div>
+    <h3>Selector de ID</h3>
+    <p>Se escribe con el simbolo <span class="ic">#</span> antes del nombre. La diferencia clave con la clase es que el ID <strong>debe ser unico en toda la pagina</strong>: solo puede existir un elemento con ese ID. Se usa para elementos unicos como el menu principal o el encabezado.</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Selector de ID</span></div>
+      <div class="code-body"><span style="color:#5c6370;font-style:italic">/* En el CSS: el # indica que es un ID */</span>
+<span style="color:#61afef">#menu-principal</span> {
+  <span style="color:#e06c75">background</span>: <span style="color:#d19a66">#3b2a1a</span>;
+  <span style="color:#e06c75">padding</span>: <span style="color:#d19a66">1rem 2rem</span>;
+  <span style="color:#e06c75">position</span>: <span style="color:#98c379">fixed</span>;
+  <span style="color:#e06c75">top</span>: <span style="color:#d19a66">0</span>;
+  <span style="color:#e06c75">width</span>: <span style="color:#d19a66">100%</span>;
+}
+<span style="color:#5c6370;font-style:italic">&lt;!-- En el HTML: id="" -- solo uno por pagina --&gt;
+&lt;nav id="menu-principal"&gt;...&lt;/nav&gt;</span></div>
+    </div>
+    <h3>Pseudo-clases &mdash; estilos segun el estado del elemento</h3>
+    <p>Las pseudo-clases aplican estilos cuando el elemento esta en un estado especial: cuando el raton pasa encima (hover), cuando ya fue visitado, cuando el usuario hace clic en un campo de formulario. Se escriben con dos puntos <span class="ic">:</span> despues del selector.</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Pseudo-clases</span></div>
+      <div class="code-body"><span style="color:#5c6370;font-style:italic">/* :hover -- cuando el raton esta encima del elemento */</span>
+<span style="color:#61afef">a:hover</span> { <span style="color:#e06c75">color</span>: <span style="color:#98c379">tomato</span>; <span style="color:#e06c75">text-decoration</span>: <span style="color:#98c379">underline</span>; }
+
+<span style="color:#5c6370;font-style:italic">/* :focus -- cuando el usuario hace clic en un input */</span>
+<span style="color:#61afef">input:focus</span> { <span style="color:#e06c75">border-color</span>: <span style="color:#98c379">green</span>; <span style="color:#e06c75">outline</span>: <span style="color:#98c379">none</span>; }
+
+<span style="color:#5c6370;font-style:italic">/* :active -- mientras mantiene el clic */</span>
+<span style="color:#61afef">.boton:active</span> { <span style="color:#e06c75">transform</span>: <span style="color:#98c379">scale</span>(<span style="color:#d19a66">0.97</span>); }
+
+<span style="color:#5c6370;font-style:italic">/* :first-child -- el primer hijo del contenedor */</span>
+<span style="color:#61afef">li:first-child</span> { <span style="color:#e06c75">font-weight</span>: <span style="color:#d19a66">700</span>; }
+
+<span style="color:#5c6370;font-style:italic">/* :nth-child(n) -- el n-esimo hijo */</span>
+<span style="color:#61afef">tr:nth-child(even)</span> { <span style="color:#e06c75">background</span>: <span style="color:#d19a66">#f5f0e8</span>; }</div>
+    </div>
+    <table class="tag-table">
+      <thead><tr><th>Selector</th><th>Simbolo</th><th>A quien afecta</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Etiqueta</td><td><code>p</code></td><td>Todos los elementos de ese tipo</td><td><code>p { color: brown; }</code></td></tr>
+        <tr><td>Clase</td><td><code>.nombre</code></td><td>Todos los que tengan esa clase. Puede repetirse en varios elementos.</td><td><code>.tarjeta { ... }</code></td></tr>
+        <tr><td>ID</td><td><code>#nombre</code></td><td>Solo uno. Debe ser unico en toda la pagina.</td><td><code>#menu { ... }</code></td></tr>
+        <tr><td>Universal</td><td><code>*</code></td><td>Absolutamente todos los elementos de la pagina</td><td><code>* { margin: 0; }</code></td></tr>
+        <tr><td>Descendiente</td><td><code>padre hijo</code></td><td>Solo el hijo que esta DENTRO del padre indicado</td><td><code>.caja p { ... }</code></td></tr>
+        <tr><td>Pseudo-clase</td><td><code>:estado</code></td><td>Segun el estado: hover, focus, visited, etc.</td><td><code>a:hover { ... }</code></td></tr>
+      </tbody>
+    </table>
+    <div class="tip-box">
+      <p>&#128161; <strong>Clase vs ID:</strong> La <strong>clase</strong> se puede usar en varios elementos a la vez (es reutilizable). El <strong>ID</strong> solo debe existir uno por pagina. Para aplicar estilos generales, usa siempre clases. Los IDs reservalos para JavaScript o para anclas de navegacion.</p>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="section-block reveal">
+    <h2>Colores en CSS &mdash; todas las formas</h2>
+    <p>CSS tiene seis formas de expresar un color. Todas son validas y el navegador las entiende igual, pero cada una es util en situaciones distintas. Conocerlas todas te ayudara a entender cualquier codigo CSS que encuentres:</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Las 6 formas de escribir colores</span></div>
+      <div class="code-body"><span style="color:#5c6370;font-style:italic">/* 1. Nombre en ingles: CSS tiene 140 colores con nombre */</span>
+<span style="color:#61afef">body</span> { <span style="color:#e06c75">background-color</span>: <span style="color:#98c379">beige</span>; }
+<span style="color:#61afef">h1</span>   { <span style="color:#e06c75">color</span>: <span style="color:#98c379">brown</span>; }
+
+<span style="color:#5c6370;font-style:italic">/* 2. Hexadecimal: el mas usado en diseno web.
+   Comienza con # y tiene 6 digitos: RRGGBB
+   Cada par de letras va de 00 (nada) a FF (maximo).
+   RR = rojo, GG = verde, BB = azul */</span>
+<span style="color:#61afef">p</span> { <span style="color:#e06c75">color</span>: <span style="color:#d19a66">#5c4a35</span>; }  <span style="color:#5c6370;font-style:italic">/* cafe oscuro */</span>
+<span style="color:#61afef">h2</span>{ <span style="color:#e06c75">color</span>: <span style="color:#d19a66">#7a8f68</span>; }  <span style="color:#5c6370;font-style:italic">/* verde musgo */</span>
+   <span style="color:#5c6370;font-style:italic">/* Version corta: #abc equivale a #aabbcc */</span>
+<span style="color:#61afef">.blanco</span> { <span style="color:#e06c75">color</span>: <span style="color:#d19a66">#fff</span>; }
+
+<span style="color:#5c6370;font-style:italic">/* 3. RGB: rojo, verde, azul de 0 a 255 */</span>
+<span style="color:#61afef">.titulo</span> { <span style="color:#e06c75">color</span>: <span style="color:#98c379">rgb</span>(<span style="color:#d19a66">92</span>, <span style="color:#d19a66">74</span>, <span style="color:#d19a66">53</span>); }  <span style="color:#5c6370;font-style:italic">/* = #5c4a35 */</span>
+
+<span style="color:#5c6370;font-style:italic">/* 4. RGBA: igual que RGB pero con opacidad (0=transparente, 1=solido) */</span>
+<span style="color:#61afef">.fondo-suave</span> {
+  <span style="color:#e06c75">background</span>: <span style="color:#98c379">rgba</span>(<span style="color:#d19a66">92</span>, <span style="color:#d19a66">74</span>, <span style="color:#d19a66">53</span>, <span style="color:#d19a66">0.3</span>); <span style="color:#5c6370;font-style:italic">/* cafe al 30% de opacidad */</span>
+}
+<span style="color:#61afef">.sombra</span> {
+  <span style="color:#e06c75">box-shadow</span>: <span style="color:#d19a66">0 4px 20px</span> <span style="color:#98c379">rgba</span>(<span style="color:#d19a66">0, 0, 0, 0.15</span>); <span style="color:#5c6370;font-style:italic">/* negro al 15% */</span>
+}
+
+<span style="color:#5c6370;font-style:italic">/* 5. HSL: tono (0-360), saturacion (%), luminosidad (%) */</span>
+<span style="color:#61afef">.verde</span> { <span style="color:#e06c75">color</span>: <span style="color:#98c379">hsl</span>(<span style="color:#d19a66">100</span>, <span style="color:#d19a66">25%</span>, <span style="color:#d19a66">55%</span>); }
+
+<span style="color:#5c6370;font-style:italic">/* 6. VARIABLES CSS -- la mejor opcion para proyectos reales.
+   Defines los colores una vez en :root y los reutilizas en todo el CSS.
+   Si quieres cambiar el color cafe de toda tu web, lo cambias
+   solo en :root y se actualiza en todos los elementos al mismo tiempo. */</span>
+<span style="color:#61afef">:root</span> {
+  <span style="color:#56b6c2">--cafe</span>:        <span style="color:#d19a66">#5c4a35</span>;
+  <span style="color:#56b6c2">--cafe-oscuro</span>: <span style="color:#d19a66">#3b2a1a</span>;
+  <span style="color:#56b6c2">--beige</span>:       <span style="color:#d19a66">#f0ebe0</span>;
+  <span style="color:#56b6c2">--verde</span>:       <span style="color:#d19a66">#7a8f68</span>;
+}
+<span style="color:#61afef">body</span> { <span style="color:#e06c75">background</span>: <span style="color:#98c379">var</span>(<span style="color:#56b6c2">--beige</span>); <span style="color:#e06c75">color</span>: <span style="color:#98c379">var</span>(<span style="color:#56b6c2">--cafe-oscuro</span>); }
+<span style="color:#61afef">h1</span>   { <span style="color:#e06c75">color</span>: <span style="color:#98c379">var</span>(<span style="color:#56b6c2">--cafe</span>); }
+<span style="color:#61afef">nav</span>  { <span style="color:#e06c75">background</span>: <span style="color:#98c379">var</span>(<span style="color:#56b6c2">--cafe-oscuro</span>); }</div>
+    </div>
+    <div class="tip-box">
+      <p>&#11088; <strong>Cual forma de color usar?</strong> Para proyectos reales combina siempre <strong>variables CSS</strong> con <strong>hexadecimal</strong>. Define todos tus colores como variables en <span class="ic">:root</span> al inicio del archivo y usaos con <span class="ic">var(--nombre)</span>. El RGBA es muy util para fondos transparentes y sombras suaves.</p>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="section-block reveal">
+    <h2>El Modelo de Caja (Box Model) &mdash; el concepto mas importante</h2>
+    <p>Este es <strong>el concepto mas importante de todo CSS</strong>. Si lo entiendes bien, el 80% de los problemas de diseno se vuelven faciles de resolver. La idea central es: <strong>cada elemento HTML es una caja rectangular</strong> con cuatro capas una dentro de la otra:</p>
+    <div class="box-model">
+      <div class="bm-margin">
+        <span class="bm-label lbl-m">margin (espacio exterior)</span>
+        <div class="bm-border">
+          <span class="bm-label lbl-b">border (el borde)</span>
+          <div class="bm-padding">
+            <span class="bm-label lbl-p">padding (espacio interior)</span>
+            <div class="bm-content">content (el contenido)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p>Imagina una foto enmarcada. El <strong>content</strong> es la foto. El <strong>padding</strong> es el espacio blanco entre la foto y el marco. El <strong>border</strong> es el marco. El <strong>margin</strong> es el espacio entre el cuadro colgado y la pared. Asi funciona cada elemento en CSS.</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Box Model completo con explicaciones</span></div>
+      <div class="code-body"><span style="color:#61afef">.tarjeta</span> {
+
+  <span style="color:#5c6370;font-style:italic">/* CONTENT: el tamano del contenido */</span>
+  <span style="color:#e06c75">width</span>: <span style="color:#d19a66">300px</span>;       <span style="color:#5c6370;font-style:italic">/* ancho */</span>
+  <span style="color:#e06c75">height</span>: <span style="color:#d19a66">200px</span>;      <span style="color:#5c6370;font-style:italic">/* alto (si no lo pones crece con el contenido) */</span>
+
+  <span style="color:#5c6370;font-style:italic">/* PADDING: espacio DENTRO de la caja.
+     Tiene el mismo color de fondo. Empuja el contenido. */</span>
+  <span style="color:#e06c75">padding</span>: <span style="color:#d19a66">20px</span>;                    <span style="color:#5c6370;font-style:italic">/* los 4 lados iguales */</span>
+  <span style="color:#e06c75">padding</span>: <span style="color:#d19a66">10px</span> <span style="color:#d19a66">20px</span>;               <span style="color:#5c6370;font-style:italic">/* arriba-abajo / izq-der */</span>
+  <span style="color:#e06c75">padding</span>: <span style="color:#d19a66">10px</span> <span style="color:#d19a66">20px</span> <span style="color:#d19a66">15px</span> <span style="color:#d19a66">5px</span>;     <span style="color:#5c6370;font-style:italic">/* arriba/der/abajo/izq */</span>
+  <span style="color:#e06c75">padding-top</span>: <span style="color:#d19a66">10px</span>;                 <span style="color:#5c6370;font-style:italic">/* solo arriba */</span>
+
+  <span style="color:#5c6370;font-style:italic">/* BORDER: el borde visible. Formato: grosor tipo color */</span>
+  <span style="color:#e06c75">border</span>: <span style="color:#d19a66">2px</span> <span style="color:#98c379">solid</span> <span style="color:#d19a66">#5c4a35</span>;       <span style="color:#5c6370;font-style:italic">/* solido */</span>
+  <span style="color:#e06c75">border</span>: <span style="color:#d19a66">2px</span> <span style="color:#98c379">dashed</span> <span style="color:#98c379">green</span>;        <span style="color:#5c6370;font-style:italic">/* punteado */</span>
+  <span style="color:#e06c75">border-radius</span>: <span style="color:#d19a66">12px</span>;              <span style="color:#5c6370;font-style:italic">/* esquinas redondeadas */</span>
+  <span style="color:#e06c75">border-radius</span>: <span style="color:#d19a66">50%</span>;               <span style="color:#5c6370;font-style:italic">/* circulo perfecto */</span>
+
+  <span style="color:#5c6370;font-style:italic">/* MARGIN: espacio FUERA de la caja.
+     Es transparente. Separa el elemento de los demas. */</span>
+  <span style="color:#e06c75">margin</span>: <span style="color:#d19a66">20px</span>;                     <span style="color:#5c6370;font-style:italic">/* los 4 lados */</span>
+  <span style="color:#e06c75">margin</span>: <span style="color:#d19a66">0</span> <span style="color:#98c379">auto</span>;                   <span style="color:#5c6370;font-style:italic">/* centra horizontalmente */</span>
+  <span style="color:#e06c75">margin-bottom</span>: <span style="color:#d19a66">2rem</span>;              <span style="color:#5c6370;font-style:italic">/* solo abajo */</span>
+}</div>
+    </div>
+    <div class="tip-box">
+      <p>&#9888;&#65039; <strong>Truco importante: box-sizing border-box</strong></p>
+      <p>Por defecto, cuando defines <span class="ic">width: 300px</span>, el padding y el border se suman por fuera, haciendo la caja mas grande de lo que esperas. Para evitarlo, siempre agrega al inicio de tu CSS:</p>
+      <p><span class="ic">* { box-sizing: border-box; }</span></p>
+      <p>Con esto el padding y el border quedan DENTRO del width. Si dices 300px, la caja siempre mide 300px sin importar el padding o el border que le pongas.</p>
+    </div>
+    <table class="tag-table">
+      <thead><tr><th>Capa</th><th>Que es</th><th>Color del area</th><th>Propiedades CSS</th></tr></thead>
+      <tbody>
+        <tr><td><strong>content</strong></td><td>El contenido real: texto, imagen, etc.</td><td>El del background del elemento</td><td><code>width</code>, <code>height</code></td></tr>
+        <tr><td><strong>padding</strong></td><td>Espacio interior entre contenido y borde. Como un colchon adentro.</td><td>Igual al background</td><td><code>padding</code>, <code>padding-top</code>, etc.</td></tr>
+        <tr><td><strong>border</strong></td><td>El borde visible. Puede ser solido, punteado o ninguno.</td><td>El color que le pongas</td><td><code>border</code>, <code>border-radius</code></td></tr>
+        <tr><td><strong>margin</strong></td><td>Espacio exterior. Separa el elemento de los que lo rodean.</td><td>Siempre transparente</td><td><code>margin</code>, <code>margin-top</code>, etc.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-block reveal">
+    <h2>Tipografia &mdash; controla el texto</h2>
+    <p>CSS te da control total sobre como se ve el texto. Estas son las propiedades que usaras en cada proyecto:</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Propiedades de texto</span></div>
+      <div class="code-body"><span style="color:#61afef">body</span> {
+  <span style="color:#5c6370;font-style:italic">/* Tipo de letra. Pon siempre una fuente de respaldo. */</span>
+  <span style="color:#e06c75">font-family</span>: <span style="color:#98c379">'Nunito', Arial, sans-serif</span>;
+
+  <span style="color:#5c6370;font-style:italic">/* Tamano del texto. px = fijo. rem = relativo al tamano base. */</span>
+  <span style="color:#e06c75">font-size</span>: <span style="color:#d19a66">16px</span>;     <span style="color:#5c6370;font-style:italic">/* exactamente 16 pixeles */</span>
+  <span style="color:#e06c75">font-size</span>: <span style="color:#d19a66">1rem</span>;     <span style="color:#5c6370;font-style:italic">/* = 16px (1 x 16) */</span>
+  <span style="color:#e06c75">font-size</span>: <span style="color:#d19a66">1.5rem</span>;   <span style="color:#5c6370;font-style:italic">/* = 24px (1.5 x 16) */</span>
+
+  <span style="color:#5c6370;font-style:italic">/* Espacio entre lineas. Entre 1.5 y 1.8 es lo mas legible. */</span>
+  <span style="color:#e06c75">line-height</span>: <span style="color:#d19a66">1.7</span>;
+}
+<span style="color:#61afef">h1</span> {
+  <span style="color:#e06c75">font-weight</span>: <span style="color:#d19a66">700</span>;        <span style="color:#5c6370;font-style:italic">/* grosor: 100=delgado 400=normal 700=negrita 900=muy grueso */</span>
+  <span style="color:#e06c75">font-style</span>: <span style="color:#98c379">italic</span>;     <span style="color:#5c6370;font-style:italic">/* cursiva */</span>
+  <span style="color:#e06c75">letter-spacing</span>: <span style="color:#d19a66">0.05em</span>; <span style="color:#5c6370;font-style:italic">/* espacio entre letras */</span>
+  <span style="color:#e06c75">text-transform</span>: <span style="color:#98c379">uppercase</span>;   <span style="color:#5c6370;font-style:italic">/* MAYUSCULAS automatico */</span>
+  <span style="color:#e06c75">text-transform</span>: <span style="color:#98c379">capitalize</span>;  <span style="color:#5c6370;font-style:italic">/* Primera Letra En Mayuscula */</span>
+  <span style="color:#e06c75">text-align</span>: <span style="color:#98c379">center</span>;       <span style="color:#5c6370;font-style:italic">/* centrado / left / right / justify */</span>
+  <span style="color:#e06c75">text-decoration</span>: <span style="color:#98c379">none</span>;    <span style="color:#5c6370;font-style:italic">/* quita subrayado */</span>
+}
+<span style="color:#5c6370;font-style:italic">/* Importar fuentes de Google Fonts al inicio del CSS */</span>
+<span style="color:#c678dd">@import</span> <span style="color:#98c379">url('https://fonts.googleapis.com/css2?family=Nunito'</span>);</div>
+    </div>
+    <div class="tip-box">
+      <p>&#128208; <strong>Cuando usar px, rem o em?</strong></p>
+      <p><strong>px:</strong> tamano fijo que no cambia. Bueno para bordes y sombras.</p>
+      <p><strong>rem:</strong> relativo al tamano base del documento (16px por defecto). Es el mas recomendado para textos porque se adapta si el usuario cambia el tamano de fuente en su navegador.</p>
+      <p><strong>em:</strong> relativo al tamano del elemento padre. Util para espaciados proporcionales al texto.</p>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="section-block reveal">
+    <h2>Display &mdash; como se comporta un elemento</h2>
+    <p>La propiedad <span class="ic">display</span> controla como se muestra un elemento y como interactua con los elementos que lo rodean. Es una de las propiedades mas importantes del CSS:</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Valores de display</span></div>
+      <div class="code-body"><span style="color:#5c6370;font-style:italic">/* BLOCK -- ocupa TODO el ancho disponible.
+   El siguiente elemento siempre empieza en nueva linea.
+   Acepta width y height.
+   Por defecto son block: div, p, h1-h6, section, article */</span>
+<span style="color:#61afef">.caja</span> { <span style="color:#e06c75">display</span>: <span style="color:#98c379">block</span>; }
+
+<span style="color:#5c6370;font-style:italic">/* INLINE -- solo ocupa el espacio de su contenido.
+   Se queda en la misma linea que otros elementos.
+   NO acepta width ni height.
+   Por defecto son inline: span, a, strong, em */</span>
+<span style="color:#61afef">.etiqueta</span> { <span style="color:#e06c75">display</span>: <span style="color:#98c379">inline</span>; }
+
+<span style="color:#5c6370;font-style:italic">/* INLINE-BLOCK -- en la misma linea (como inline)
+   PERO acepta width, height, padding y margin (como block).
+   Perfecto para botones que van en fila. */</span>
+<span style="color:#61afef">.boton</span> {
+  <span style="color:#e06c75">display</span>: <span style="color:#98c379">inline-block</span>;
+  <span style="color:#e06c75">padding</span>: <span style="color:#d19a66">10px 24px</span>;
+  <span style="color:#e06c75">background</span>: <span style="color:#98c379">brown</span>;
+  <span style="color:#e06c75">color</span>: <span style="color:#98c379">white</span>;
+  <span style="color:#e06c75">border-radius</span>: <span style="color:#d19a66">8px</span>;
+}
+
+<span style="color:#5c6370;font-style:italic">/* NONE -- el elemento desaparece completamente.
+   No ocupa espacio. Es como si no existiera en el HTML.
+   Util para mostrar/ocultar elementos con JavaScript. */</span>
+<span style="color:#61afef">.oculto</span> { <span style="color:#e06c75">display</span>: <span style="color:#98c379">none</span>; }</div>
+    </div>
+  </div>
+
+  <div class="section-block reveal">
+    <h2>Posicionamiento &mdash; donde se coloca el elemento</h2>
+    <p>La propiedad <span class="ic">position</span> controla como y donde se posiciona un elemento. Es esencial para menus fijos, botones flotantes, insignias sobre imagenes y muchos efectos de diseno:</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Los 5 tipos de position</span></div>
+      <div class="code-body"><span style="color:#5c6370;font-style:italic">/* STATIC: posicion normal (por defecto para todos).
+   Se coloca donde le corresponde en el flujo del HTML.
+   top/left/right/bottom NO funcionan. */</span>
+<span style="color:#61afef">.normal</span> { <span style="color:#e06c75">position</span>: <span style="color:#98c379">static</span>; }
+
+<span style="color:#5c6370;font-style:italic">/* RELATIVE: se mueve desde su posicion original.
+   El espacio original se conserva (no lo llenan otros). */</span>
+<span style="color:#61afef">.movido</span> {
+  <span style="color:#e06c75">position</span>: <span style="color:#98c379">relative</span>;
+  <span style="color:#e06c75">top</span>: <span style="color:#d19a66">10px</span>;   <span style="color:#5c6370;font-style:italic">/* baja 10px desde donde estaria */</span>
+  <span style="color:#e06c75">left</span>: <span style="color:#d19a66">20px</span>;  <span style="color:#5c6370;font-style:italic">/* se mueve 20px a la derecha */</span>
+}
+
+<span style="color:#5c6370;font-style:italic">/* ABSOLUTE: se posiciona respecto al ancestro con
+   position:relative mas cercano. Sale del flujo normal.
+   Los demas actuan como si no existiera. */</span>
+<span style="color:#61afef">.contenedor</span> { <span style="color:#e06c75">position</span>: <span style="color:#98c379">relative</span>; } <span style="color:#5c6370;font-style:italic">/* el padre necesita esto */</span>
+<span style="color:#61afef">.badge</span> {
+  <span style="color:#e06c75">position</span>: <span style="color:#98c379">absolute</span>;
+  <span style="color:#e06c75">top</span>: <span style="color:#d19a66">10px</span>; <span style="color:#e06c75">right</span>: <span style="color:#d19a66">10px</span>; <span style="color:#5c6370;font-style:italic">/* esquina sup. derecha del contenedor */</span>
+}
+
+<span style="color:#5c6370;font-style:italic">/* FIXED: se fija en la ventana del navegador.
+   No se mueve aunque el usuario haga scroll.
+   Perfecto para menus de navegacion y botones flotantes. */</span>
+<span style="color:#61afef">.boton-atras</span> {
+  <span style="color:#e06c75">position</span>: <span style="color:#98c379">fixed</span>;
+  <span style="color:#e06c75">top</span>: <span style="color:#d19a66">20px</span>; <span style="color:#e06c75">left</span>: <span style="color:#d19a66">20px</span>;
+  <span style="color:#e06c75">z-index</span>: <span style="color:#d19a66">100</span>; <span style="color:#5c6370;font-style:italic">/* asegura que este encima de todo */</span>
+}
+
+<span style="color:#5c6370;font-style:italic">/* STICKY: combination de relative y fixed.
+   Se comporta como relative hasta que llegas a cierto punto
+   del scroll, y entonces se pega (actua como fixed). */</span>
+<span style="color:#61afef">.menu-sticky</span> {
+  <span style="color:#e06c75">position</span>: <span style="color:#98c379">sticky</span>;
+  <span style="color:#e06c75">top</span>: <span style="color:#d19a66">0</span>; <span style="color:#5c6370;font-style:italic">/* se pega al tope cuando llegas a el con scroll */</span>
+}</div>
+    </div>
+    <div class="tip-box">
+      <p>&#129517; <strong>La propiedad z-index:</strong> Cuando usas position, los elementos pueden quedar unos encima de otros. La propiedad <span class="ic">z-index</span> controla quien queda encima. Un numero mas alto significa que esta por encima. Por ejemplo <span class="ic">z-index: 100</span> estara encima de <span class="ic">z-index: 10</span>. Solo funciona en elementos con position distinta de static.</p>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="section-block reveal">
+    <h2>Flexbox &mdash; el sistema de diseno mas util</h2>
+    <p>Flexbox es el sistema de diseno que cambio todo en CSS3. Antes, centrar un elemento vertical y horizontalmente era muy dificil. Con Flexbox es tres lineas de codigo. El secreto esta en que aplicas las propiedades al <strong>contenedor padre</strong>, no a los hijos:</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Flexbox completo</span></div>
+      <div class="code-body"><span style="color:#5c6370;font-style:italic">/* PROPIEDADES DEL CONTENEDOR PADRE */</span>
+<span style="color:#61afef">.contenedor</span> {
+  <span style="color:#e06c75">display</span>: <span style="color:#98c379">flex</span>;  <span style="color:#5c6370;font-style:italic">/* activa flexbox */</span>
+
+  <span style="color:#5c6370;font-style:italic">/* Direccion: row=fila (por defecto) / column=columna */</span>
+  <span style="color:#e06c75">flex-direction</span>: <span style="color:#98c379">row</span>;
+
+  <span style="color:#5c6370;font-style:italic">/* Alineacion en el EJE PRINCIPAL (horizontal si es row):
+     flex-start=inicio / flex-end=final / center=centro /
+     space-between=espacio entre (extremos pegan al borde) /
+     space-around=espacio alrededor de cada elemento /
+     space-evenly=espacio igual incluyendo bordes */</span>
+  <span style="color:#e06c75">justify-content</span>: <span style="color:#98c379">space-between</span>;
+
+  <span style="color:#5c6370;font-style:italic">/* Alineacion en el EJE CRUZADO (vertical si es row):
+     flex-start=arriba / flex-end=abajo / center=centrado /
+     stretch=estira para llenar (por defecto) */</span>
+  <span style="color:#e06c75">align-items</span>: <span style="color:#98c379">center</span>;
+
+  <span style="color:#e06c75">gap</span>: <span style="color:#d19a66">1rem</span>;       <span style="color:#5c6370;font-style:italic">/* espacio entre elementos */</span>
+
+  <span style="color:#5c6370;font-style:italic">/* wrap=se envuelven si no caben / nowrap=no (por defecto) */</span>
+  <span style="color:#e06c75">flex-wrap</span>: <span style="color:#98c379">wrap</span>;
+}
+
+<span style="color:#5c6370;font-style:italic">/* PROPIEDADES DE LOS HIJOS */</span>
+<span style="color:#61afef">.item</span> {
+  <span style="color:#e06c75">flex</span>: <span style="color:#d19a66">1</span>;       <span style="color:#5c6370;font-style:italic">/* todos toman el mismo espacio disponible */</span>
+  <span style="color:#e06c75">align-self</span>: <span style="color:#98c379">flex-end</span>; <span style="color:#5c6370;font-style:italic">/* alinea este hijo diferente al resto */</span>
+}
+
+<span style="color:#5c6370;font-style:italic">/* EJEMPLO PRACTICO: centrar algo perfectamente */</span>
+<span style="color:#61afef">.centrado-perfecto</span> {
+  <span style="color:#e06c75">display</span>: <span style="color:#98c379">flex</span>;
+  <span style="color:#e06c75">justify-content</span>: <span style="color:#98c379">center</span>;  <span style="color:#5c6370;font-style:italic">/* centra horizontal */</span>
+  <span style="color:#e06c75">align-items</span>: <span style="color:#98c379">center</span>;      <span style="color:#5c6370;font-style:italic">/* centra vertical */</span>
+  <span style="color:#e06c75">min-height</span>: <span style="color:#d19a66">100vh</span>;         <span style="color:#5c6370;font-style:italic">/* ocupa toda la pantalla */</span>
+}</div>
+    </div>
+    <div class="tip-box">
+      <p>&#129352; <strong>El truco mas famoso de Flexbox:</strong> Para centrar algo <strong>horizontal y verticalmente</strong> al mismo tiempo, solo necesitas estas tres propiedades en el contenedor:</p>
+      <p><span class="ic">display: flex; justify-content: center; align-items: center;</span></p>
+      <p>Eso es todo. Antes de Flexbox esto requeria trucos raros y complicados. Ahora son tres lineas.</p>
+    </div>
+  </div>
+
+  <div class="section-block reveal">
+    <h2>CSS Grid &mdash; diseno en dos dimensiones</h2>
+    <p>Mientras Flexbox organiza en una sola fila O columna, CSS Grid organiza en filas Y columnas al mismo tiempo. Es el sistema mas completo para crear layouts (estructuras) de pagina:</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">CSS Grid completo</span></div>
+      <div class="code-body"><span style="color:#61afef">.galeria</span> {
+  <span style="color:#e06c75">display</span>: <span style="color:#98c379">grid</span>;
+
+  <span style="color:#5c6370;font-style:italic">/* 3 columnas iguales. 1fr = 1 fraccion del espacio disponible. */</span>
+  <span style="color:#e06c75">grid-template-columns</span>: <span style="color:#98c379">repeat</span>(<span style="color:#d19a66">3</span>, <span style="color:#d19a66">1fr</span>);
+
+  <span style="color:#5c6370;font-style:italic">/* Columnas de diferentes tamanos */</span>
+  <span style="color:#e06c75">grid-template-columns</span>: <span style="color:#d19a66">250px</span> <span style="color:#d19a66">1fr</span> <span style="color:#d19a66">1fr</span>;
+
+  <span style="color:#5c6370;font-style:italic">/* La opcion mas util: columnas que se adaptan solas.
+     auto-fill = crea tantas columnas como quepan.
+     minmax(250px, 1fr) = cada col mide min 250px, max 1fr.
+     En pantalla grande: 3 cols. En celular: 1 col. Automatico. */</span>
+  <span style="color:#e06c75">grid-template-columns</span>: <span style="color:#98c379">repeat</span>(<span style="color:#98c379">auto-fill</span>, <span style="color:#98c379">minmax</span>(<span style="color:#d19a66">250px</span>, <span style="color:#d19a66">1fr</span>));
+
+  <span style="color:#e06c75">gap</span>: <span style="color:#d19a66">1.5rem</span>;  <span style="color:#5c6370;font-style:italic">/* espacio entre celdas */</span>
+}
+
+<span style="color:#5c6370;font-style:italic">/* Un elemento que ocupa 2 columnas */</span>
+<span style="color:#61afef">.elemento-grande</span> {
+  <span style="color:#e06c75">grid-column</span>: <span style="color:#98c379">span 2</span>;   <span style="color:#5c6370;font-style:italic">/* ocupa el espacio de 2 columnas */</span>
+}
+<span style="color:#5c6370;font-style:italic">/* Un elemento que ocupa 2 filas */</span>
+<span style="color:#61afef">.elemento-alto</span> {
+  <span style="color:#e06c75">grid-row</span>: <span style="color:#98c379">span 2</span>;      <span style="color:#5c6370;font-style:italic">/* ocupa el espacio de 2 filas */</span>
+}</div>
+    </div>
+    <div class="tip-box">
+      <p>&#128161; <strong>Flexbox o Grid, cuando usar cual?</strong></p>
+      <p>Usa <strong>Flexbox</strong> cuando organizas elementos en una sola direccion (una barra de botones, un menu, elementos centrados en fila o columna).</p>
+      <p>Usa <strong>Grid</strong> cuando organizas en filas y columnas al mismo tiempo (galerias de fotos, secciones de tarjetas, el layout completo de una pagina).</p>
+      <p>En la practica puedes combinarlos: Grid para el layout general y Flexbox dentro de cada celda.</p>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="section-block reveal">
+    <h2>Transiciones y animaciones</h2>
+    <p>CSS3 introdujo la capacidad de animar elementos sin necesitar JavaScript. Las <strong>transiciones</strong> hacen cambios suaves entre dos estados. Las <strong>animaciones</strong> permiten secuencias mas complejas con multiples pasos:</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Transiciones</span></div>
+      <div class="code-body"><span style="color:#5c6370;font-style:italic">/* La transicion se define en el estado INICIAL del elemento. */</span>
+<span style="color:#61afef">.boton</span> {
+  <span style="color:#e06c75">background</span>: <span style="color:#d19a66">#5c4a35</span>;
+  <span style="color:#e06c75">color</span>: <span style="color:#98c379">white</span>;
+  <span style="color:#e06c75">padding</span>: <span style="color:#d19a66">12px 28px</span>;
+  <span style="color:#e06c75">border-radius</span>: <span style="color:#d19a66">8px</span>;
+
+  <span style="color:#5c6370;font-style:italic">/* all = todas las propiedades / 0.3s = 0.3 segundos / ease = natural */</span>
+  <span style="color:#e06c75">transition</span>: <span style="color:#98c379">all</span> <span style="color:#d19a66">0.3s</span> <span style="color:#98c379">ease</span>;
+}
+<span style="color:#61afef">.boton:hover</span> {
+  <span style="color:#e06c75">background</span>: <span style="color:#d19a66">#3b2a1a</span>;
+  <span style="color:#e06c75">transform</span>: <span style="color:#98c379">translateY</span>(<span style="color:#d19a66">-4px</span>);  <span style="color:#5c6370;font-style:italic">/* sube 4px */</span>
+  <span style="color:#e06c75">box-shadow</span>: <span style="color:#d19a66">0 8px 24px</span> <span style="color:#98c379">rgba</span>(<span style="color:#d19a66">0,0,0,0.2</span>);
+}
+
+<span style="color:#5c6370;font-style:italic">/* Los tipos de timing mas usados:
+   ease = lento-rapido-lento (mas natural)
+   linear = velocidad constante
+   ease-in = empieza lento
+   ease-out = termina lento
+   ease-in-out = lento en ambos extremos */</span></div>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Animaciones con @keyframes</span></div>
+      <div class="code-body"><span style="color:#5c6370;font-style:italic">/* Paso 1: DEFINES la animacion */</span>
+<span style="color:#c678dd">@keyframes</span> <span style="color:#61afef">aparecer</span> {
+  <span style="color:#61afef">from</span> { <span style="color:#e06c75">opacity</span>: <span style="color:#d19a66">0</span>; <span style="color:#e06c75">transform</span>: <span style="color:#98c379">translateY</span>(<span style="color:#d19a66">30px</span>); }
+  <span style="color:#61afef">to</span>   { <span style="color:#e06c75">opacity</span>: <span style="color:#d19a66">1</span>; <span style="color:#e06c75">transform</span>: <span style="color:#98c379">translateY</span>(<span style="color:#d19a66">0</span>); }
+}
+
+<span style="color:#5c6370;font-style:italic">/* Con porcentajes para mas control */</span>
+<span style="color:#c678dd">@keyframes</span> <span style="color:#61afef">pulsar</span> {
+  <span style="color:#d19a66">0%</span>   { <span style="color:#e06c75">transform</span>: <span style="color:#98c379">scale</span>(<span style="color:#d19a66">1</span>); }
+  <span style="color:#d19a66">50%</span>  { <span style="color:#e06c75">transform</span>: <span style="color:#98c379">scale</span>(<span style="color:#d19a66">1.1</span>); }
+  <span style="color:#d19a66">100%</span> { <span style="color:#e06c75">transform</span>: <span style="color:#98c379">scale</span>(<span style="color:#d19a66">1</span>); }
+}
+
+<span style="color:#5c6370;font-style:italic">/* Paso 2: APLICAS la animacion al elemento */</span>
+<span style="color:#61afef">.titulo</span> {
+  <span style="color:#e06c75">animation</span>: <span style="color:#98c379">aparecer</span> <span style="color:#d19a66">0.8s</span> <span style="color:#98c379">ease</span> <span style="color:#d19a66">0.2s</span> <span style="color:#98c379">both</span>;
+  <span style="color:#5c6370;font-style:italic">/*          nombre  dura  tipo espera fill-mode */</span>
+}
+<span style="color:#61afef">.corazon</span> {
+  <span style="color:#e06c75">animation</span>: <span style="color:#98c379">pulsar</span> <span style="color:#d19a66">1.5s</span> <span style="color:#98c379">ease-in-out</span> <span style="color:#98c379">infinite</span>;
+  <span style="color:#5c6370;font-style:italic">/* infinite = se repite para siempre */</span>
+}</div>
+    </div>
+  </div>
+
+  <div class="section-block reveal">
+    <h2>Diseno responsive con Media Queries</h2>
+    <p>El diseno responsive hace que tu pagina se vea bien en cualquier pantalla. Para lograrlo usamos las <strong>Media Queries</strong>, que son bloques de CSS que solo se aplican cuando la pantalla cumple ciertas condiciones (como ser menor a cierto ancho):</p>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Media Queries responsive</span></div>
+      <div class="code-body"><span style="color:#5c6370;font-style:italic">/* Estilos base: se aplican siempre (para computadora) */</span>
+<span style="color:#61afef">.galeria</span> {
+  <span style="color:#e06c75">display</span>: <span style="color:#98c379">grid</span>;
+  <span style="color:#e06c75">grid-template-columns</span>: <span style="color:#98c379">repeat</span>(<span style="color:#d19a66">3</span>, <span style="color:#d19a66">1fr</span>); <span style="color:#5c6370;font-style:italic">/* 3 columnas */</span>
+  <span style="color:#e06c75">gap</span>: <span style="color:#d19a66">1.5rem</span>;
+}
+
+<span style="color:#5c6370;font-style:italic">/* Para tablets: cuando la pantalla mide menos de 768px */</span>
+<span style="color:#c678dd">@media</span> (<span style="color:#e06c75">max-width</span>: <span style="color:#d19a66">768px</span>) {
+  <span style="color:#61afef">.galeria</span> {
+    <span style="color:#e06c75">grid-template-columns</span>: <span style="color:#98c379">repeat</span>(<span style="color:#d19a66">2</span>, <span style="color:#d19a66">1fr</span>); <span style="color:#5c6370;font-style:italic">/* 2 columnas */</span>
+  }
+  <span style="color:#61afef">h1</span> { <span style="color:#e06c75">font-size</span>: <span style="color:#d19a66">2rem</span>; }
+}
+
+<span style="color:#5c6370;font-style:italic">/* Para celulares: cuando la pantalla mide menos de 480px */</span>
+<span style="color:#c678dd">@media</span> (<span style="color:#e06c75">max-width</span>: <span style="color:#d19a66">480px</span>) {
+  <span style="color:#61afef">.galeria</span> {
+    <span style="color:#e06c75">grid-template-columns</span>: <span style="color:#d19a66">1fr</span>;  <span style="color:#5c6370;font-style:italic">/* 1 columna */</span>
+  }
+  <span style="color:#61afef">h1</span>   { <span style="color:#e06c75">font-size</span>: <span style="color:#d19a66">1.6rem</span>; }
+  <span style="color:#61afef">body</span> { <span style="color:#e06c75">font-size</span>: <span style="color:#d19a66">15px</span>; }
+  <span style="color:#61afef">.solo-escritorio</span> { <span style="color:#e06c75">display</span>: <span style="color:#98c379">none</span>; }
+}</div>
+    </div>
+    <div class="tip-box">
+      <p>&#128242; <strong>Breakpoints mas usados:</strong></p>
+      <p>480px = celulares pequenos &nbsp;|&nbsp; 600px = celulares grandes &nbsp;|&nbsp; 768px = tablets &nbsp;|&nbsp; 1024px = laptops &nbsp;|&nbsp; 1200px = escritorio</p>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="section-block reveal">
+    <h2>Buenas practicas para escribir CSS</h2>
+    <p>Saber CSS no es solo conocer las propiedades, sino tambien organizarlo bien. Un CSS mal organizado se vuelve imposible de mantener. Estas son las reglas de los profesionales:</p>
+    <ul class="contrib-list">
+      <li>Siempre usa un <strong>archivo CSS externo</strong> separado del HTML. Nunca mezcles estilos con la estructura.</li>
+      <li>Al inicio de tu CSS escribe el <strong>reset basico</strong>: <span class="ic">* { box-sizing: border-box; margin: 0; padding: 0; }</span> Elimina los espacios por defecto que cada navegador agrega diferente.</li>
+      <li>Declara tus <strong>variables CSS</strong> en <span class="ic">:root</span> al principio. Guarda todos tus colores, tamanos y fuentes ahi. Si cambias el color principal, lo cambias en un solo lugar.</li>
+      <li>Organiza el CSS en <strong>bloques con comentarios</strong>: primero reset, luego variables, luego tipografia, luego componentes, luego responsive.</li>
+      <li>Prefiere siempre <strong>clases</strong> sobre IDs para estilos. Los IDs tienen prioridad muy alta y son dificiles de sobreescribir.</li>
+      <li>Usa <strong>nombres de clase descriptivos</strong> en minusculas con guiones: <span class="ic">.tarjeta-portafolio</span> es mejor que <span class="ic">.tp1</span> o <span class="ic">.CajaNegra</span>.</li>
+      <li>No repitas codigo. Si varios elementos tienen los mismos estilos, crea una clase compartida.</li>
+      <li>Siempre incluye <strong>media queries</strong> para hacer tu diseno responsive. Una pagina que no funciona en celular es una pagina incompleta.</li>
+      <li>Usa el inspector de Chrome (<strong>F12</strong> pesta Styles) para probar estilos en tiempo real sin guardar el archivo.</li>
+      <li>Valida tu CSS en <strong>jigsaw.w3.org/css-validator</strong> para encontrar errores antes de publicar.</li>
+    </ul>
+  </div>
+
+  <div class="quote-block reveal">
+    <p>CSS es el arte de decirle al navegador exactamente como quieres que se vea tu pagina. Cuando lo dominas, nada en la web puede resistirse a tu diseno.</p>
+    <p class="quote-author">Reflexion sobre CSS</p>
+  </div>
+
+  <div class="section-block reveal">
+    <h2>Reflexion personal</h2>
+    <p>Aprender CSS me hizo entender que el diseno web no es solo cuestion de gusto artistico, sino de conocer las herramientas correctas. El Box Model me enseno que todo tiene espacio y estructura. Flexbox y Grid me demostraron que organizar elementos de forma bonita puede ser intuitivo y elegante cuando conoces el sistema.</p>
+    <p>Lo mas valioso de CSS es que te da <strong>control total</strong> sobre la apariencia de tu pagina. CSS y HTML son inseparables: juntos son la base visual de todo lo que existe en internet. Dominar CSS es dominar la apariencia de la web.</p>
+  </div>
+
+</main>
+
+<footer>
+  <p class="footer-school">Centro de Bachillerato Tecnologico Industrial y de Servicios No. 144</p>
+  <p class="footer-specialty">Especialidad &middot; Inteligencia Artificial</p>
+  <div class="footer-divider"></div>
+  <p class="footer-name">Judit Urbina Estrada &nbsp;&middot;&nbsp; 2026</p>
+  <p class="footer-name" style="margin-top:0.3rem;">Profesor: Chirino Balcazar Jordy de Jesus</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = (i * 0.06) + 's';
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

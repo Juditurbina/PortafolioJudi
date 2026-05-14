@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tarea 03 · Guía para aprender HTML5</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --beige:      #f0ebe0;
+      --beige-mid:  #e4ddd0;
+      --brown:      #5c4a35;
+      --brown-dark: #3b2a1a;
+      --brown-light:#8c6f55;
+      --green:      #7a8f68;
+      --green-light:#c4d6b8;
+      --green-mid:  #6b7c5a;
+      --text:       #2a1f14;
+      --text-soft:  #7a6252;
+      --cream:      #faf8f3;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--beige);
+      color: var(--text);
+    }
+
+    /* ── BACK BTN ── */
+    .back-btn {
+      position: fixed; top: 1.4rem; left: 1.4rem; z-index: 100;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-family: 'Nunito', sans-serif; font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 0.06em; color: var(--brown);
+      background: rgba(250,248,243,0.88); border: 1px solid rgba(92,74,53,0.2);
+      padding: 0.5rem 1rem 0.5rem 0.8rem; border-radius: 999px;
+      text-decoration: none; backdrop-filter: blur(8px);
+      box-shadow: 0 4px 18px rgba(58,42,26,0.1);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .back-btn:hover { background: rgba(250,248,243,1); transform: translateX(-3px); box-shadow: 0 6px 22px rgba(58,42,26,0.15); }
+    .back-btn svg { flex-shrink: 0; transition: transform 0.2s; }
+    .back-btn:hover svg { transform: translateX(-2px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 88vh;
+      background: linear-gradient(150deg, #1c1408 0%, #2e2010 45%, #3d4a28 85%, #4e5e34 100%);
+      display: grid; grid-template-rows: 1fr auto;
+      position: relative; overflow: hidden; padding: 5rem 2rem 3rem;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,0.03) 60px);
+      pointer-events: none;
+    }
+    .hero-circle {
+      position: absolute; width: 700px; height: 700px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.05); top: -200px; right: -200px; pointer-events: none;
+    }
+    .hero-circle-2 {
+      position: absolute; width: 400px; height: 400px; border-radius: 50%;
+      border: 1px solid rgba(196,214,184,0.1); bottom: -100px; left: -80px; pointer-events: none;
+    }
+    .hero-bg-text {
+      position: absolute; font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(8rem, 22vw, 18rem); font-weight: 300;
+      color: rgba(255,255,255,0.03); bottom: -2rem; right: -1rem;
+      line-height: 1; pointer-events: none; user-select: none; letter-spacing: -0.04em;
+    }
+    .hero-inner {
+      position: relative; z-index: 1; max-width: 780px; margin: auto;
+      display: flex; flex-direction: column; justify-content: center; padding-top: 2rem;
+    }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content;
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--green-light); border: 1px solid rgba(196,214,184,0.3);
+      background: rgba(196,214,184,0.08); padding: 0.3rem 0.9rem; border-radius: 999px;
+      margin-bottom: 1.8rem; animation: fadeUp 0.7s ease both;
+    }
+    .hero-chip::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--green-light); }
+    .hero-label {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); margin-bottom: 0.9rem; animation: fadeUp 0.7s 0.05s ease both;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 300; color: #fff; line-height: 1.1;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero-title em { font-style: italic; color: var(--green-light); }
+    .hero-subtitle {
+      margin-top: 1rem; font-size: 1rem; color: rgba(255,255,255,0.5);
+      font-weight: 300; letter-spacing: 0.04em; animation: fadeUp 0.7s 0.18s ease both;
+    }
+    .hero-rule {
+      width: 48px; height: 2px; background: var(--green-light); margin: 2rem 0;
+      animation: fadeUp 0.7s 0.24s ease both;
+    }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; animation: fadeUp 0.7s 0.3s ease both; }
+    .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+    .meta-label { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.3); font-weight: 500; }
+    .meta-value { font-size: 0.82rem; color: rgba(255,255,255,0.65); font-weight: 400; }
+    .hero-scroll {
+      position: relative; z-index: 1; display: flex; align-items: center; gap: 0.8rem;
+      padding-bottom: 1rem; max-width: 780px; margin: 0 auto; width: 100%;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .hero-scroll span { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+    .scroll-line-h { flex: 1; height: 1px; background: linear-gradient(to right, rgba(255,255,255,0.15), transparent); }
+
+    /* ── ARTICLE ── */
+    .article-wrap { max-width: 780px; margin: 0 auto; padding: 4rem 2rem 5rem; }
+
+    .intro-block {
+      background: var(--cream); border-left: 3px solid var(--green);
+      border-radius: 0 12px 12px 0; padding: 1.6rem 1.8rem; margin-bottom: 3rem;
+    }
+    .intro-block p {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+      font-style: italic; font-weight: 400; color: var(--brown-dark); line-height: 1.7;
+    }
+
+    .section-block { margin-bottom: 2.8rem; }
+    .section-block h2 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 600;
+      color: var(--brown-dark); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.7rem;
+    }
+    .section-block h2::before {
+      content: ''; display: inline-block; width: 10px; height: 10px;
+      border-radius: 50%; background: var(--green); flex-shrink: 0;
+    }
+    .section-block p { font-size: 0.9rem; line-height: 1.85; color: #3a3028; margin-bottom: 0.9rem; }
+    .section-block h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600;
+      color: var(--brown); margin: 1.6rem 0 0.6rem;
+    }
+
+    /* data-card */
+    .data-card {
+      background: var(--cream); border: 1px solid #e0d8cc;
+      border-radius: 14px; padding: 1.6rem 1.8rem; margin: 1.8rem 0;
+    }
+    .data-card h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600;
+      color: var(--brown-dark); margin-bottom: 1rem;
+    }
+    .data-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 1rem; }
+    .data-item { display: flex; flex-direction: column; gap: 0.15rem; }
+    .data-label { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brown-light); font-weight: 600; }
+    .data-value { font-size: 0.84rem; color: var(--text); font-weight: 400; }
+
+    /* quote */
+    .quote-block {
+      background: linear-gradient(135deg, #e8ddd0, #ddefd4);
+      border-radius: 16px; padding: 2rem 2.2rem; margin: 2.2rem 0; position: relative;
+    }
+    .quote-block::before {
+      content: '"'; font-family: 'Cormorant Garamond', serif; font-size: 6rem;
+      color: var(--green-mid); opacity: 0.25;
+      position: absolute; top: -0.5rem; left: 1rem; line-height: 1;
+    }
+    .quote-block p {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic;
+      color: var(--brown-dark); line-height: 1.65; position: relative; z-index: 1; margin-bottom: 0.7rem !important;
+    }
+    .quote-author { font-size: 0.72rem !important; font-style: normal !important; color: var(--text-soft) !important; letter-spacing: 0.08em; font-weight: 600 !important; font-family: 'Nunito', sans-serif !important; }
+
+    /* contrib-list */
+    .contrib-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
+    .contrib-list li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.88rem; color: #3a3028; line-height: 1.6; }
+    .contrib-list li::before { content: '✦'; color: var(--green-mid); font-size: 0.6rem; margin-top: 0.35rem; flex-shrink: 0; }
+
+    /* timeline */
+    .timeline { margin: 2rem 0; position: relative; padding-left: 1.8rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px;
+      background: linear-gradient(to bottom, var(--green), var(--green-light), transparent); border-radius: 2px;
+    }
+    .tl-item { position: relative; margin-bottom: 1.4rem; }
+    .tl-item::before {
+      content: ''; position: absolute; left: -1.95rem; top: 5px; width: 8px; height: 8px;
+      border-radius: 50%; background: var(--green); border: 2px solid var(--beige);
+    }
+    .tl-year { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: var(--green-mid); text-transform: uppercase; margin-bottom: 0.2rem; }
+    .tl-text { font-size: 0.88rem; color: var(--text-soft); line-height: 1.6; }
+
+    /* tip box - same as data-card but accented */
+    .tip-box {
+      background: var(--cream); border: 1px solid #e0d8cc; border-left: 3px solid var(--green);
+      border-radius: 0 12px 12px 0; padding: 1.2rem 1.5rem; margin: 1.4rem 0;
+    }
+    .tip-box p { font-size: 0.87rem; line-height: 1.7; color: #3a3028; margin: 0 !important; }
+
+    /* code block */
+    .code-block { background: #1a2318; border-radius: 12px; overflow: hidden; margin: 1.4rem 0; border: 1px solid rgba(122,143,104,0.2); }
+    .code-header { background: #1f2d1c; padding: 0.55rem 1.2rem; display: flex; align-items: center; gap: 0.45rem; }
+    .code-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #e06c75; } .dot-y { background: #e5c07b; } .dot-g { background: #98c379; }
+    .code-file { font-size: 0.65rem; letter-spacing: 0.1em; color: rgba(196,214,184,0.5); font-family: 'Courier New', monospace; margin-left: 0.4rem; }
+    .code-lang-lbl { margin-left: auto; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(196,214,184,0.4); font-family: 'Courier New', monospace; }
+    .code-body { padding: 1.2rem 1.5rem; font-family: 'Courier New', monospace; font-size: 0.78rem; line-height: 1.9; color: #abb2bf; overflow-x: auto; }
+    .c-tag{color:#e06c75} .c-attr{color:#d19a66} .c-val{color:#98c379}
+    .c-cm{color:#5c6370;font-style:italic} .c-txt{color:#abb2bf}
+
+    /* tag reference table */
+    .tag-table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.82rem; }
+    .tag-table th { background: var(--brown); color: #fff; padding: 0.7rem 1rem; text-align: left; font-size: 0.74rem; letter-spacing: 0.05em; }
+    .tag-table th:first-child { border-radius: 10px 0 0 0; } .tag-table th:last-child { border-radius: 0 10px 0 0; }
+    .tag-table td { padding: 0.65rem 1rem; color: var(--text); border-bottom: 1px solid #e8ddd0; vertical-align: top; line-height: 1.5; }
+    .tag-table tr:last-child td { border-bottom: none; }
+    .tag-table tr:nth-child(even) td { background: var(--cream); }
+    .tag-table code { font-family: 'Courier New', monospace; font-size: 0.79rem; background: rgba(92,74,53,0.09); color: var(--brown); padding: 0.1rem 0.35rem; border-radius: 4px; }
+
+    /* inline code */
+    .ic { font-family: 'Courier New', monospace; font-size: 0.82rem; background: rgba(92,74,53,0.09); color: var(--brown); padding: 0.1rem 0.35rem; border-radius: 4px; }
+
+    /* html structure tree (like timeline, but visual) */
+    .html-tree {
+      background: #1a2318; border-radius: 12px; padding: 1.4rem 1.8rem;
+      margin: 1.4rem 0; font-family: 'Courier New', monospace;
+      font-size: 0.78rem; line-height: 2; color: #abb2bf; border: 1px solid rgba(122,143,104,0.2);
+    }
+    .t-or { color: #e06c75; }  .t-gr { color: #98c379; }
+    .t-bl { color: #61afef; }  .t-yl { color: #e5c07b; }
+    .t-cm { color: #5c6370; font-style: italic; }
+    .i1 { padding-left: 1.4rem; } .i2 { padding-left: 2.8rem; } .i3 { padding-left: 4.2rem; }
+
+    /* sep */
+    .sep { border: none; border-top: 1px solid #d9cec0; margin: 3rem 0; }
+
+    /* footer */
+    footer { background: #2e2118; color: rgba(255,255,255,0.45); padding: 2.5rem 2rem; text-align: center; }
+    .footer-school { font-size: 0.78rem; font-weight: 600; color: var(--green-light); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .footer-specialty { font-size: 0.72rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); margin-bottom: 0.4rem; }
+    .footer-name { font-size: 0.72rem; color: rgba(255,255,255,0.35); letter-spacing: 0.06em; }
+    .footer-divider { width: 32px; height: 1px; background: rgba(255,255,255,0.15); margin: 1rem auto; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media(max-width:600px){ .hero-title{font-size:2.4rem} .data-grid{grid-template-columns:1fr 1fr} }
+
+  </style>
+</head>
+<body>
+
+  <!-- BACK BTN -->
+  <a href="index.html" class="back-btn">
+    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+    Regresar al portafolio
+  </a>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="hero-circle"></div>
+    <div class="hero-circle-2"></div>
+    <div class="hero-bg-text">HTML</div>
+
+    <div class="hero-inner">
+      <div class="hero-chip">Tarea 03 · Cultura Digital 2</div>
+      <p class="hero-label">Guía completa para principiantes</p>
+      <h1 class="hero-title">
+        Aprende<br><em>HTML5 desde cero</em>
+      </h1>
+      <p class="hero-subtitle">Todo lo que necesitas para crear tu primera página web</p>
+      <div class="hero-rule"></div>
+      <div class="hero-meta">
+        <div class="meta-item"><span class="meta-label">Nivel</span><span class="meta-value">Principiante</span></div>
+        <div class="meta-item"><span class="meta-label">Lenguaje</span><span class="meta-value">HTML5</span></div>
+        <div class="meta-item"><span class="meta-label">Materia</span><span class="meta-value">Cultura Digital 2 · 2° IA</span></div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Comenzar la guía</span>
+      <div class="scroll-line-h"></div>
+    </div>
+  </section>
+
+  <!-- ══ ARTÍCULO ══ -->
+  <main class="article-wrap">
+
+    <div class="intro-block reveal">
+      <p>HTML es el primer lenguaje que todo programador aprende. No necesitas experiencia previa, solo ganas de aprender. Aquí te explico todo desde cero, como si fuera la primera vez que abres una computadora para programar.</p>
+    </div>
+
+    <!-- 1. QUÉ ES HTML -->
+    <div class="section-block reveal">
+      <h2>¿Qué es HTML?</h2>
+      <p>Imagina que quieres construir una casa. Lo primero que necesitas es la <strong>estructura</strong>: las paredes, el piso, el techo, las puertas y las ventanas. Sin esa estructura, no hay casa.</p>
+      <p>HTML hace exactamente eso, pero para las páginas web. <strong>HTML significa HyperText Markup Language</strong> (Lenguaje de Marcado de Hipertexto). Es el lenguaje que le dice al navegador (Chrome, Firefox, Edge) qué hay en la página: si hay un título, un párrafo, una imagen, un botón o un enlace.</p>
+
+      <div class="tip-box">
+        <p>💡 <strong>Para recordarlo fácil:</strong> HTML es el "esqueleto" de toda página web. CSS le pone la ropa y los colores. JavaScript le da movimiento. Pero sin HTML, nada de lo demás existe.</p>
+      </div>
+
+      <div class="data-card">
+        <h3>Datos básicos de HTML</h3>
+        <div class="data-grid">
+          <div class="data-item"><span class="data-label">Nombre completo</span><span class="data-value">HyperText Markup Language</span></div>
+          <div class="data-item"><span class="data-label">Creado por</span><span class="data-value">Tim Berners-Lee, 1991</span></div>
+          <div class="data-item"><span class="data-label">Versión actual</span><span class="data-value">HTML5 (desde 2014)</span></div>
+          <div class="data-item"><span class="data-label">Extensión del archivo</span><span class="data-value">.html o .htm</span></div>
+          <div class="data-item"><span class="data-label">¿Se necesita compilar?</span><span class="data-value">No. El navegador lo lee directo.</span></div>
+          <div class="data-item"><span class="data-label">Herramienta para escribirlo</span><span class="data-value">VS Code, Notepad, cualquier editor</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ETIQUETAS -->
+    <div class="section-block reveal">
+      <h2>¿Qué son las etiquetas?</h2>
+      <p>HTML trabaja con <strong>etiquetas</strong> (en inglés: tags). Una etiqueta es una palabra clave encerrada entre los signos <strong>&lt; y &gt;</strong>. La mayoría tienen una etiqueta de apertura y una de cierre. La de cierre lleva una diagonal ( / ) antes del nombre:</p>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Estructura de una etiqueta</span></div>
+        <div class="code-body"><span class="c-cm">&lt;!-- Etiqueta de apertura --&gt;</span>
+<span class="c-tag">&lt;p&gt;</span>
+
+<span class="c-cm">&lt;!-- El contenido va entre las dos etiquetas --&gt;</span>
+<span class="c-tag">&lt;p&gt;</span><span class="c-txt">Hola, soy un párrafo de texto</span><span class="c-tag">&lt;/p&gt;</span>
+
+<span class="c-cm">&lt;!-- Etiqueta de cierre (con la diagonal /) --&gt;</span>
+<span class="c-tag">&lt;/p&gt;</span>
+
+<span class="c-cm">&lt;!-- Algunas etiquetas se cierran solas (no tienen contenido) --&gt;</span>
+<span class="c-tag">&lt;br/&gt;</span>    <span class="c-cm">&lt;!-- salto de línea --&gt;</span>
+<span class="c-tag">&lt;img/&gt;</span>   <span class="c-cm">&lt;!-- imagen --&gt;</span>
+<span class="c-tag">&lt;hr/&gt;</span>    <span class="c-cm">&lt;!-- línea horizontal --&gt;</span></div>
+      </div>
+
+      <div class="tip-box">
+        <p>📌 <strong>Regla de oro:</strong> Toda etiqueta que abre debe cerrarse. Si abres <span class="ic">&lt;p&gt;</span> debes cerrarlo con <span class="ic">&lt;/p&gt;</span>. Si no lo cierras, la página puede verse mal.</p>
+      </div>
+
+      <h3>¿Qué son los atributos?</h3>
+      <p>Los atributos son información extra que le das a una etiqueta. Van dentro de la etiqueta de apertura con el formato <strong>nombre="valor"</strong>:</p>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Atributos</span></div>
+        <div class="code-body"><span class="c-cm">&lt;!-- href = dirección del enlace | target = dónde abrir --&gt;</span>
+<span class="c-tag">&lt;a</span> <span class="c-attr">href=</span><span class="c-val">"https://google.com"</span> <span class="c-attr">target=</span><span class="c-val">"_blank"</span><span class="c-tag">&gt;</span><span class="c-txt">Ir a Google</span><span class="c-tag">&lt;/a&gt;</span>
+
+<span class="c-cm">&lt;!-- src = ruta de la imagen | alt = texto si no carga --&gt;</span>
+<span class="c-tag">&lt;img</span> <span class="c-attr">src=</span><span class="c-val">"mi-foto.jpg"</span> <span class="c-attr">alt=</span><span class="c-val">"Mi fotografía"</span> <span class="c-attr">width=</span><span class="c-val">"300"</span><span class="c-tag">/&gt;</span>
+
+<span class="c-cm">&lt;!-- class = nombre para darle estilo con CSS --&gt;</span>
+<span class="c-tag">&lt;p</span> <span class="c-attr">class=</span><span class="c-val">"introduccion"</span><span class="c-tag">&gt;</span><span class="c-txt">Texto del párrafo</span><span class="c-tag">&lt;/p&gt;</span></div>
+      </div>
+    </div>
+
+    <!-- 3. ESTRUCTURA BASE -->
+    <div class="section-block reveal">
+      <h2>La estructura base de toda página HTML</h2>
+      <p>Cada vez que crees un archivo HTML, siempre debe tener esta estructura mínima. Es la receta base a la que siempre regresarás. Sin ella, la página puede no funcionar correctamente:</p>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-file">mi-pagina.html</span><span class="code-lang-lbl">HTML5</span></div>
+        <div class="code-body"><span class="c-cm">&lt;!-- Le dice al navegador que el documento es HTML5 --&gt;</span>
+<span class="c-tag">&lt;!DOCTYPE</span> <span class="c-attr">html</span><span class="c-tag">&gt;</span>
+
+<span class="c-cm">&lt;!-- Inicio del documento. lang="es" indica el idioma español --&gt;</span>
+<span class="c-tag">&lt;html</span> <span class="c-attr">lang=</span><span class="c-val">"es"</span><span class="c-tag">&gt;</span>
+
+  <span class="c-cm">&lt;!-- HEAD: configuración invisible (no se ve en pantalla) --&gt;</span>
+  <span class="c-tag">&lt;head&gt;</span>
+    <span class="c-tag">&lt;meta</span> <span class="c-attr">charset=</span><span class="c-val">"UTF-8"</span><span class="c-tag">/&gt;</span>         <span class="c-cm">&lt;!-- permite acentos y ñ --&gt;</span>
+    <span class="c-tag">&lt;meta</span> <span class="c-attr">name=</span><span class="c-val">"viewport"</span> <span class="c-attr">content=</span><span class="c-val">"width=device-width"</span><span class="c-tag">/&gt;</span>
+    <span class="c-tag">&lt;title&gt;</span><span class="c-txt">Mi primera página web</span><span class="c-tag">&lt;/title&gt;</span>  <span class="c-cm">&lt;!-- aparece en la pestaña --&gt;</span>
+  <span class="c-tag">&lt;/head&gt;</span>
+
+  <span class="c-cm">&lt;!-- BODY: todo lo que el usuario VE en la página --&gt;</span>
+  <span class="c-tag">&lt;body&gt;</span>
+    <span class="c-tag">&lt;h1&gt;</span><span class="c-txt">Hola mundo</span><span class="c-tag">&lt;/h1&gt;</span>
+    <span class="c-tag">&lt;p&gt;</span><span class="c-txt">Esta es mi primera página web.</span><span class="c-tag">&lt;/p&gt;</span>
+  <span class="c-tag">&lt;/body&gt;</span>
+
+<span class="c-tag">&lt;/html&gt;</span></div>
+      </div>
+
+      <div class="tip-box">
+        <p>🧠 <strong>Truco para memorizar:</strong> Piensa en un ser humano. El <span class="ic">&lt;head&gt;</span> es la cabeza (lo que piensa, la configuración que no se ve). El <span class="ic">&lt;body&gt;</span> es el cuerpo (lo que se ve, lo que hace). El <span class="ic">&lt;html&gt;</span> que los envuelve eres tú completo.</p>
+      </div>
+
+      <p>Pruébalo ahora: abre el Bloc de notas, pega este código, guárdalo como <strong>index.html</strong> y ábrelo con Google Chrome. ¡Verás tu primera página web funcionando!</p>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 4. TÍTULOS Y TEXTO -->
+    <div class="section-block reveal">
+      <h2>Etiquetas de texto y títulos</h2>
+      <p>Estas son las primeras etiquetas que debes aprender. Las usarás en absolutamente todos tus proyectos:</p>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Títulos y texto</span></div>
+        <div class="code-body"><span class="c-cm">&lt;!-- 6 niveles de título: h1 es el más grande, h6 el más pequeño --&gt;</span>
+<span class="c-tag">&lt;h1&gt;</span><span class="c-txt">Título principal</span><span class="c-tag">&lt;/h1&gt;</span>     <span class="c-cm">&lt;!-- Solo debe haber UNO por página --&gt;</span>
+<span class="c-tag">&lt;h2&gt;</span><span class="c-txt">Subtítulo de sección</span><span class="c-tag">&lt;/h2&gt;</span>
+<span class="c-tag">&lt;h3&gt;</span><span class="c-txt">Subtítulo más pequeño</span><span class="c-tag">&lt;/h3&gt;</span>
+
+<span class="c-cm">&lt;!-- Párrafo de texto normal --&gt;</span>
+<span class="c-tag">&lt;p&gt;</span><span class="c-txt">Este es un párrafo de texto. Puedo escribir lo que quiera aquí.</span><span class="c-tag">&lt;/p&gt;</span>
+
+<span class="c-cm">&lt;!-- Negritas, cursiva y saltos --&gt;</span>
+<span class="c-tag">&lt;p&gt;</span><span class="c-txt">Texto </span><span class="c-tag">&lt;strong&gt;</span><span class="c-txt">muy importante</span><span class="c-tag">&lt;/strong&gt;</span><span class="c-txt"> y texto </span><span class="c-tag">&lt;em&gt;</span><span class="c-txt">con énfasis</span><span class="c-tag">&lt;/em&gt;</span><span class="c-txt">.</span><span class="c-tag">&lt;/p&gt;</span>
+
+<span class="c-tag">&lt;br/&gt;</span>  <span class="c-cm">&lt;!-- Salta a la siguiente línea --&gt;</span>
+<span class="c-tag">&lt;hr/&gt;</span>  <span class="c-cm">&lt;!-- Dibuja una línea horizontal --&gt;</span></div>
+      </div>
+
+      <table class="tag-table">
+        <thead><tr><th>Etiqueta</th><th>¿Para qué sirve?</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;h1&gt;</code> al <code>&lt;h6&gt;</code></td><td>Títulos de 6 niveles. <strong>h1</strong> es el más grande e importante. Solo debe existir un h1 por página.</td></tr>
+          <tr><td><code>&lt;p&gt;</code></td><td>Párrafo de texto. El navegador agrega espacio arriba y abajo automáticamente.</td></tr>
+          <tr><td><code>&lt;strong&gt;</code></td><td>Texto en <strong>negritas</strong>. Indica que algo es importante.</td></tr>
+          <tr><td><code>&lt;em&gt;</code></td><td>Texto en <em>cursiva</em>. Indica énfasis o acento en una palabra.</td></tr>
+          <tr><td><code>&lt;br/&gt;</code></td><td>Salto de línea (como presionar Enter). No tiene cierre.</td></tr>
+          <tr><td><code>&lt;hr/&gt;</code></td><td>Línea horizontal de separación entre secciones. No tiene cierre.</td></tr>
+          <tr><td><code>&lt;span&gt;</code></td><td>Selecciona parte del texto para darle estilo con CSS, sin afectar el flujo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 5. LISTAS -->
+    <div class="section-block reveal">
+      <h2>Los tres tipos de listas</h2>
+      <p>HTML tiene tres tipos de listas. Son muy útiles para organizar información de forma clara:</p>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Listas</span></div>
+        <div class="code-body"><span class="c-cm">&lt;!-- 1. Sin orden — muestra viñetas (•) --&gt;</span>
+<span class="c-tag">&lt;ul&gt;</span>
+  <span class="c-tag">&lt;li&gt;</span><span class="c-txt">Manzana</span><span class="c-tag">&lt;/li&gt;</span>
+  <span class="c-tag">&lt;li&gt;</span><span class="c-txt">Naranja</span><span class="c-tag">&lt;/li&gt;</span>
+  <span class="c-tag">&lt;li&gt;</span><span class="c-txt">Mango</span><span class="c-tag">&lt;/li&gt;</span>
+<span class="c-tag">&lt;/ul&gt;</span>
+
+<span class="c-cm">&lt;!-- 2. Con orden — muestra números (1, 2, 3...) --&gt;</span>
+<span class="c-tag">&lt;ol&gt;</span>
+  <span class="c-tag">&lt;li&gt;</span><span class="c-txt">Primero abre VS Code</span><span class="c-tag">&lt;/li&gt;</span>
+  <span class="c-tag">&lt;li&gt;</span><span class="c-txt">Escribe el código HTML</span><span class="c-tag">&lt;/li&gt;</span>
+  <span class="c-tag">&lt;li&gt;</span><span class="c-txt">Guárdalo como .html y ábrelo en Chrome</span><span class="c-tag">&lt;/li&gt;</span>
+<span class="c-tag">&lt;/ol&gt;</span>
+
+<span class="c-cm">&lt;!-- 3. De definición — término y su descripción --&gt;</span>
+<span class="c-tag">&lt;dl&gt;</span>
+  <span class="c-tag">&lt;dt&gt;</span><span class="c-txt">HTML</span><span class="c-tag">&lt;/dt&gt;</span>
+  <span class="c-tag">&lt;dd&gt;</span><span class="c-txt">Lenguaje de marcado para páginas web</span><span class="c-tag">&lt;/dd&gt;</span>
+<span class="c-tag">&lt;/dl&gt;</span></div>
+      </div>
+
+      <div class="tip-box">
+        <p>💡 <strong>Para recordarlas:</strong> <strong>ul</strong> = Unordered List (sin orden = viñetas), <strong>ol</strong> = Ordered List (con orden = números), <strong>li</strong> = List Item (cada elemento de la lista). Siempre los <span class="ic">&lt;li&gt;</span> van dentro de <span class="ic">&lt;ul&gt;</span> o <span class="ic">&lt;ol&gt;</span>.</p>
+      </div>
+    </div>
+
+    <!-- 6. ENLACES E IMÁGENES -->
+    <div class="section-block reveal">
+      <h2>Enlaces e imágenes</h2>
+      <p>Los enlaces y las imágenes son los elementos que hacen que la web sea "web". Son esenciales en cualquier página.</p>
+
+      <h3>Cómo hacer un enlace — etiqueta &lt;a&gt;</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Enlaces</span></div>
+        <div class="code-body"><span class="c-cm">&lt;!-- Enlace a otro sitio de internet --&gt;</span>
+<span class="c-tag">&lt;a</span> <span class="c-attr">href=</span><span class="c-val">"https://google.com"</span><span class="c-tag">&gt;</span><span class="c-txt">Ir a Google</span><span class="c-tag">&lt;/a&gt;</span>
+
+<span class="c-cm">&lt;!-- Que abra en una pestaña nueva --&gt;</span>
+<span class="c-tag">&lt;a</span> <span class="c-attr">href=</span><span class="c-val">"https://youtube.com"</span> <span class="c-attr">target=</span><span class="c-val">"_blank"</span><span class="c-tag">&gt;</span><span class="c-txt">YouTube</span><span class="c-tag">&lt;/a&gt;</span>
+
+<span class="c-cm">&lt;!-- Enlace a otra página de MI mismo sitio --&gt;</span>
+<span class="c-tag">&lt;a</span> <span class="c-attr">href=</span><span class="c-val">"tarea01.html"</span><span class="c-tag">&gt;</span><span class="c-txt">Ver Tarea 01</span><span class="c-tag">&lt;/a&gt;</span>
+
+<span class="c-cm">&lt;!-- Enlace a una sección dentro de la misma página --&gt;</span>
+<span class="c-tag">&lt;a</span> <span class="c-attr">href=</span><span class="c-val">"#contacto"</span><span class="c-tag">&gt;</span><span class="c-txt">Ir a Contacto</span><span class="c-tag">&lt;/a&gt;</span>
+
+<span class="c-cm">&lt;!-- Enlace para enviar un correo --&gt;</span>
+<span class="c-tag">&lt;a</span> <span class="c-attr">href=</span><span class="c-val">"mailto:judit@correo.com"</span><span class="c-tag">&gt;</span><span class="c-txt">Escríbeme</span><span class="c-tag">&lt;/a&gt;</span></div>
+      </div>
+
+      <h3>Cómo poner una imagen — etiqueta &lt;img&gt;</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Imágenes</span></div>
+        <div class="code-body"><span class="c-cm">&lt;!-- Imagen guardada en la misma carpeta --&gt;</span>
+<span class="c-tag">&lt;img</span> <span class="c-attr">src=</span><span class="c-val">"foto.jpg"</span> <span class="c-attr">alt=</span><span class="c-val">"Mi fotografía"</span><span class="c-tag">/&gt;</span>
+
+<span class="c-cm">&lt;!-- Imagen de internet con tamaño definido --&gt;</span>
+<span class="c-tag">&lt;img</span> <span class="c-attr">src=</span><span class="c-val">"https://ejemplo.com/foto.png"</span>
+     <span class="c-attr">alt=</span><span class="c-val">"Descripción de la imagen"</span>
+     <span class="c-attr">width=</span><span class="c-val">"400"</span> <span class="c-attr">height=</span><span class="c-val">"250"</span><span class="c-tag">/&gt;</span>
+
+<span class="c-cm">&lt;!-- Imagen dentro de una subcarpeta --&gt;</span>
+<span class="c-tag">&lt;img</span> <span class="c-attr">src=</span><span class="c-val">"imagenes/portada.jpg"</span> <span class="c-attr">alt=</span><span class="c-val">"Portada"</span><span class="c-tag">/&gt;</span></div>
+      </div>
+
+      <div class="tip-box">
+        <p>⚠️ El atributo <strong>alt</strong> en las imágenes siempre es obligatorio. Sirve para personas con discapacidad visual que usan lectores de pantalla, y también aparece si la imagen no carga. Nunca lo omitas.</p>
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 7. TABLAS -->
+    <div class="section-block reveal">
+      <h2>Tablas</h2>
+      <p>Las tablas organizan información en filas y columnas, como una hoja de Excel dentro de tu página web. Cada tabla se construye etiqueta por etiqueta:</p>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Tabla básica</span></div>
+        <div class="code-body"><span class="c-tag">&lt;table&gt;</span>
+
+  <span class="c-cm">&lt;!-- thead = cabecera con los títulos de las columnas --&gt;</span>
+  <span class="c-tag">&lt;thead&gt;</span>
+    <span class="c-tag">&lt;tr&gt;</span>                            <span class="c-cm">&lt;!-- tr = fila --&gt;</span>
+      <span class="c-tag">&lt;th&gt;</span><span class="c-txt">Nombre</span><span class="c-tag">&lt;/th&gt;</span>            <span class="c-cm">&lt;!-- th = celda de encabezado --&gt;</span>
+      <span class="c-tag">&lt;th&gt;</span><span class="c-txt">Materia</span><span class="c-tag">&lt;/th&gt;</span>
+      <span class="c-tag">&lt;th&gt;</span><span class="c-txt">Calificación</span><span class="c-tag">&lt;/th&gt;</span>
+    <span class="c-tag">&lt;/tr&gt;</span>
+  <span class="c-tag">&lt;/thead&gt;</span>
+
+  <span class="c-cm">&lt;!-- tbody = cuerpo con los datos --&gt;</span>
+  <span class="c-tag">&lt;tbody&gt;</span>
+    <span class="c-tag">&lt;tr&gt;</span>
+      <span class="c-tag">&lt;td&gt;</span><span class="c-txt">Judit</span><span class="c-tag">&lt;/td&gt;</span>              <span class="c-cm">&lt;!-- td = celda de dato --&gt;</span>
+      <span class="c-tag">&lt;td&gt;</span><span class="c-txt">Cultura Digital</span><span class="c-tag">&lt;/td&gt;</span>
+      <span class="c-tag">&lt;td&gt;</span><span class="c-txt">10</span><span class="c-tag">&lt;/td&gt;</span>
+    <span class="c-tag">&lt;/tr&gt;</span>
+  <span class="c-tag">&lt;/tbody&gt;</span>
+
+<span class="c-tag">&lt;/table&gt;</span></div>
+      </div>
+
+      <div class="tip-box">
+        <p>💡 <strong>Para recordar:</strong> <strong>table</strong> = tabla completa · <strong>tr</strong> = fila (table row) · <strong>th</strong> = encabezado (table header) · <strong>td</strong> = dato (table data). La tabla siempre va por filas, y dentro de cada fila van las celdas.</p>
+      </div>
+    </div>
+
+    <!-- 8. FORMULARIOS -->
+    <div class="section-block reveal">
+      <h2>Formularios</h2>
+      <p>Los formularios son los espacios donde los usuarios pueden escribir o seleccionar información para enviarla. Los ves en todo: inicios de sesión, registros, búsquedas y contacto.</p>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Formulario completo</span></div>
+        <div class="code-body"><span class="c-tag">&lt;form</span> <span class="c-attr">action=</span><span class="c-val">"enviar.php"</span> <span class="c-attr">method=</span><span class="c-val">"post"</span><span class="c-tag">&gt;</span>
+
+  <span class="c-cm">&lt;!-- Campo de texto --&gt;</span>
+  <span class="c-tag">&lt;label</span> <span class="c-attr">for=</span><span class="c-val">"nombre"</span><span class="c-tag">&gt;</span><span class="c-txt">Tu nombre:</span><span class="c-tag">&lt;/label&gt;</span>
+  <span class="c-tag">&lt;input</span> <span class="c-attr">type=</span><span class="c-val">"text"</span> <span class="c-attr">id=</span><span class="c-val">"nombre"</span> <span class="c-attr">placeholder=</span><span class="c-val">"Escribe tu nombre"</span><span class="c-tag">/&gt;</span>
+
+  <span class="c-cm">&lt;!-- Campo de correo (valida automáticamente el formato) --&gt;</span>
+  <span class="c-tag">&lt;input</span> <span class="c-attr">type=</span><span class="c-val">"email"</span> <span class="c-attr">placeholder=</span><span class="c-val">"tu@correo.com"</span><span class="c-tag">/&gt;</span>
+
+  <span class="c-cm">&lt;!-- Contraseña (oculta lo que escribes) --&gt;</span>
+  <span class="c-tag">&lt;input</span> <span class="c-attr">type=</span><span class="c-val">"password"</span> <span class="c-attr">placeholder=</span><span class="c-val">"Contraseña"</span><span class="c-tag">/&gt;</span>
+
+  <span class="c-cm">&lt;!-- Lista desplegable --&gt;</span>
+  <span class="c-tag">&lt;select</span> <span class="c-attr">name=</span><span class="c-val">"semestre"</span><span class="c-tag">&gt;</span>
+    <span class="c-tag">&lt;option</span> <span class="c-attr">value=</span><span class="c-val">"1"</span><span class="c-tag">&gt;</span><span class="c-txt">1° Semestre</span><span class="c-tag">&lt;/option&gt;</span>
+    <span class="c-tag">&lt;option</span> <span class="c-attr">value=</span><span class="c-val">"2"</span><span class="c-tag">&gt;</span><span class="c-txt">2° Semestre</span><span class="c-tag">&lt;/option&gt;</span>
+  <span class="c-tag">&lt;/select&gt;</span>
+
+  <span class="c-cm">&lt;!-- Área de texto grande para mensajes --&gt;</span>
+  <span class="c-tag">&lt;textarea</span> <span class="c-attr">rows=</span><span class="c-val">"4"</span> <span class="c-attr">placeholder=</span><span class="c-val">"Tu mensaje..."</span><span class="c-tag">&gt;&lt;/textarea&gt;</span>
+
+  <span class="c-cm">&lt;!-- Casilla de verificación --&gt;</span>
+  <span class="c-tag">&lt;input</span> <span class="c-attr">type=</span><span class="c-val">"checkbox"</span> <span class="c-attr">id=</span><span class="c-val">"acepto"</span><span class="c-tag">/&gt;</span>
+  <span class="c-tag">&lt;label</span> <span class="c-attr">for=</span><span class="c-val">"acepto"</span><span class="c-tag">&gt;</span><span class="c-txt">Acepto los términos</span><span class="c-tag">&lt;/label&gt;</span>
+
+  <span class="c-cm">&lt;!-- Botón que envía el formulario --&gt;</span>
+  <span class="c-tag">&lt;button</span> <span class="c-attr">type=</span><span class="c-val">"submit"</span><span class="c-tag">&gt;</span><span class="c-txt">Enviar</span><span class="c-tag">&lt;/button&gt;</span>
+
+<span class="c-tag">&lt;/form&gt;</span></div>
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 9. SEMÁNTICA HTML5 -->
+    <div class="section-block reveal">
+      <h2>Etiquetas semánticas de HTML5</h2>
+      <p>HTML5 introdujo etiquetas <strong>semánticas</strong>. Semántico significa "con significado". Antes de HTML5, todo se hacía con <span class="ic">&lt;div&gt;</span> que no le dice nada al navegador sobre qué tipo de contenido es. Las semánticas sí lo hacen, y eso ayuda a Google y a los lectores de pantalla.</p>
+
+      <div class="tip-box">
+        <p>🏠 <strong>Analogía:</strong> Imagina una casa sin letreros. ¿Cómo sabes cuál es la cocina? Las etiquetas semánticas son como poner letreros que dicen "Cocina", "Sala", "Baño". El navegador y Google entienden mejor la página y la posicionan mejor en búsquedas.</p>
+      </div>
+
+      <div class="html-tree">
+<span class="t-or">&lt;body&gt;</span>
+<span class="i1"><span class="t-gr">&lt;header&gt;</span>        <span class="t-cm">← encabezado del sitio (logo, nombre)</span></span>
+<span class="i2"><span class="t-bl">&lt;nav&gt;</span> <span class="t-cm">...</span> <span class="t-bl">&lt;/nav&gt;</span>  <span class="t-cm">← menú de navegación</span></span>
+<span class="i1"><span class="t-gr">&lt;/header&gt;</span></span>
+
+<span class="i1"><span class="t-gr">&lt;main&gt;</span>          <span class="t-cm">← contenido principal (solo uno por página)</span></span>
+<span class="i2"><span class="t-bl">&lt;section&gt;</span>      <span class="t-cm">← una sección temática</span></span>
+<span class="i3"><span class="t-yl">&lt;article&gt;</span>    <span class="t-cm">← artículo o entrada de blog</span></span>
+<span class="i3"><span class="t-yl">&lt;/article&gt;</span></span>
+<span class="i2"><span class="t-bl">&lt;/section&gt;</span></span>
+<span class="i2"><span class="t-bl">&lt;aside&gt;</span>        <span class="t-cm">← barra lateral o contenido secundario</span></span>
+<span class="i2"><span class="t-bl">&lt;/aside&gt;</span></span>
+<span class="i1"><span class="t-gr">&lt;/main&gt;</span></span>
+
+<span class="i1"><span class="t-gr">&lt;footer&gt;</span>        <span class="t-cm">← pie de página</span></span>
+<span class="i1"><span class="t-gr">&lt;/footer&gt;</span></span>
+<span class="t-or">&lt;/body&gt;</span>
+      </div>
+
+      <table class="tag-table">
+        <thead><tr><th>Etiqueta</th><th>¿Dónde va?</th><th>¿Para qué se usa?</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;header&gt;</code></td><td>Arriba de la página</td><td>Logo, nombre del sitio y menú principal</td></tr>
+          <tr><td><code>&lt;nav&gt;</code></td><td>Dentro del header</td><td>Los enlaces del menú de navegación</td></tr>
+          <tr><td><code>&lt;main&gt;</code></td><td>Centro de la página</td><td>El contenido principal. Solo uno por página.</td></tr>
+          <tr><td><code>&lt;section&gt;</code></td><td>Dentro de main</td><td>Agrupa contenido relacionado por tema.</td></tr>
+          <tr><td><code>&lt;article&gt;</code></td><td>Dentro de section</td><td>Contenido independiente: blog, noticia, producto.</td></tr>
+          <tr><td><code>&lt;aside&gt;</code></td><td>Al lado del main</td><td>Barra lateral, info relacionada, anuncios.</td></tr>
+          <tr><td><code>&lt;footer&gt;</code></td><td>Abajo de la página</td><td>Copyright, redes sociales, información de contacto.</td></tr>
+          <tr><td><code>&lt;figure&gt;</code></td><td>Donde se necesite</td><td>Envuelve una imagen con su descripción.</td></tr>
+          <tr><td><code>&lt;figcaption&gt;</code></td><td>Dentro de figure</td><td>El texto descriptivo que va debajo de una imagen.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 10. AUDIO Y VIDEO -->
+    <div class="section-block reveal">
+      <h2>Audio y video — novedad de HTML5</h2>
+      <p>Una de las grandes mejoras de HTML5 fue que ya no necesitas plugins externos para poner videos o música. Todo se hace con etiquetas propias del lenguaje:</p>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-r"></div><div class="code-dot dot-y"></div><div class="code-dot dot-g"></div><span class="code-lang-lbl">Video y Audio</span></div>
+        <div class="code-body"><span class="c-cm">&lt;!-- Video propio --&gt;</span>
+<span class="c-tag">&lt;video</span> <span class="c-attr">src=</span><span class="c-val">"mi-video.mp4"</span> <span class="c-attr">controls</span> <span class="c-attr">width=</span><span class="c-val">"600"</span><span class="c-tag">&gt;</span>
+  <span class="c-txt">Tu navegador no soporta video.</span>
+<span class="c-tag">&lt;/video&gt;</span>
+
+<span class="c-cm">&lt;!-- Audio propio --&gt;</span>
+<span class="c-tag">&lt;audio</span> <span class="c-attr">src=</span><span class="c-val">"cancion.mp3"</span> <span class="c-attr">controls</span><span class="c-tag">&gt;&lt;/audio&gt;</span>
+
+<span class="c-cm">&lt;!-- Video de YouTube incrustado --&gt;</span>
+<span class="c-tag">&lt;iframe</span>
+  <span class="c-attr">src=</span><span class="c-val">"https://www.youtube.com/embed/ID_DEL_VIDEO"</span>
+  <span class="c-attr">width=</span><span class="c-val">"560"</span> <span class="c-attr">height=</span><span class="c-val">"315"</span>
+  <span class="c-attr">allowfullscreen</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;/iframe&gt;</span></div>
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <!-- 11. BUENAS PRÁCTICAS -->
+    <div class="section-block reveal">
+      <h2>Buenas prácticas al escribir HTML</h2>
+      <p>Escribir código limpio es tan importante como que funcione. Aquí las reglas que todo buen programador sigue desde el primer día:</p>
+
+      <ul class="contrib-list">
+        <li>Siempre empieza con <strong>&lt;!DOCTYPE html&gt;</strong> en la primera línea.</li>
+        <li>Escribe las etiquetas en <strong>minúsculas</strong>. Aunque HTML no distingue, es el estándar profesional.</li>
+        <li><strong>Cierra siempre</strong> las etiquetas que abras. Una etiqueta sin cerrar puede romper toda la página.</li>
+        <li>Usa <strong>indentación</strong> (sangría con Tab). Las etiquetas hijas van más adentro. Facilita leer el código.</li>
+        <li>Agrega <strong>comentarios</strong> con <span class="ic">&lt;!-- tu nota --&gt;</span> para explicar partes del código.</li>
+        <li>El atributo <strong>alt</strong> en imágenes es <strong>siempre obligatorio</strong>. Nunca lo omitas.</li>
+        <li>Solo debe existir <strong>un &lt;h1&gt;</strong> por página. Es el título principal y único.</li>
+        <li>Pon el atributo <strong>lang="es"</strong> en <span class="ic">&lt;html&gt;</span> para indicar que el sitio está en español.</li>
+        <li>Guarda los archivos <strong>sin espacios ni acentos</strong> en el nombre: usa guiones (<span class="ic">mi-tarea.html</span>).</li>
+        <li>Valida tu código en <strong>validator.w3.org</strong> para encontrar errores antes de publicar.</li>
+      </ul>
+    </div>
+
+    <!-- TABLA REFERENCIA -->
+    <div class="section-block reveal">
+      <h2>Referencia completa de etiquetas</h2>
+      <p>Resumen de todas las etiquetas importantes organizadas por categoría. Guárdala como referencia rápida:</p>
+
+      <table class="tag-table">
+        <thead><tr><th>Categoría</th><th>Etiquetas</th><th>¿Para qué sirven?</th></tr></thead>
+        <tbody>
+          <tr><td>Estructura base</td><td><code>&lt;html&gt;</code> <code>&lt;head&gt;</code> <code>&lt;body&gt;</code> <code>&lt;meta&gt;</code> <code>&lt;title&gt;</code></td><td>La base obligatoria de toda página HTML</td></tr>
+          <tr><td>Títulos</td><td><code>&lt;h1&gt;</code> al <code>&lt;h6&gt;</code></td><td>Títulos de 6 niveles de tamaño e importancia</td></tr>
+          <tr><td>Texto</td><td><code>&lt;p&gt;</code> <code>&lt;strong&gt;</code> <code>&lt;em&gt;</code> <code>&lt;span&gt;</code> <code>&lt;br&gt;</code> <code>&lt;hr&gt;</code></td><td>Párrafos, negritas, cursivas y separadores</td></tr>
+          <tr><td>Listas</td><td><code>&lt;ul&gt;</code> <code>&lt;ol&gt;</code> <code>&lt;li&gt;</code> <code>&lt;dl&gt;</code> <code>&lt;dt&gt;</code> <code>&lt;dd&gt;</code></td><td>Listas con viñetas, numeradas y de definición</td></tr>
+          <tr><td>Enlace</td><td><code>&lt;a href=""&gt;</code></td><td>Hipervínculos a páginas, secciones o correos</td></tr>
+          <tr><td>Imágenes</td><td><code>&lt;img&gt;</code> <code>&lt;figure&gt;</code> <code>&lt;figcaption&gt;</code></td><td>Imágenes con su descripción</td></tr>
+          <tr><td>Tablas</td><td><code>&lt;table&gt;</code> <code>&lt;thead&gt;</code> <code>&lt;tbody&gt;</code> <code>&lt;tr&gt;</code> <code>&lt;th&gt;</code> <code>&lt;td&gt;</code></td><td>Información organizada en filas y columnas</td></tr>
+          <tr><td>Formularios</td><td><code>&lt;form&gt;</code> <code>&lt;input&gt;</code> <code>&lt;label&gt;</code> <code>&lt;button&gt;</code> <code>&lt;select&gt;</code> <code>&lt;textarea&gt;</code></td><td>Capturar datos del usuario</td></tr>
+          <tr><td>Semánticas HTML5</td><td><code>&lt;header&gt;</code> <code>&lt;nav&gt;</code> <code>&lt;main&gt;</code> <code>&lt;section&gt;</code> <code>&lt;article&gt;</code> <code>&lt;aside&gt;</code> <code>&lt;footer&gt;</code></td><td>Estructura con significado claro</td></tr>
+          <tr><td>Contenedores</td><td><code>&lt;div&gt;</code> <code>&lt;span&gt;</code></td><td>Agrupar elementos para darles estilo con CSS</td></tr>
+          <tr><td>Multimedia</td><td><code>&lt;video&gt;</code> <code>&lt;audio&gt;</code> <code>&lt;iframe&gt;</code></td><td>Video, audio y contenido externo (HTML5)</td></tr>
+          <tr><td>Comentarios</td><td><code>&lt;!-- texto --&gt;</code></td><td>Notas en el código que no se muestran en la página</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CITA -->
+    <div class="quote-block reveal">
+      <p>La mejor manera de aprender HTML es abrir el editor, escribir código y ver el resultado en el navegador. El error no es el final, es parte del proceso de aprender.</p>
+      <p class="quote-author">— Consejo para todo programador principiante</p>
+    </div>
+
+    <!-- REFLEXIÓN -->
+    <div class="section-block reveal">
+      <h2>Reflexión personal</h2>
+      <p>Aprender HTML me hizo entender que crear una página web no es tan difícil como parece. Con solo un archivo de texto y un navegador puedo crear algo que el mundo entero puede ver. HTML es el primer paso, y dominar su estructura y etiquetas te da la base para aprender CSS, JavaScript y cualquier otro lenguaje web.</p>
+      <p>Lo más importante que aprendí es que el <strong>orden y la semántica importan</strong>. No se trata solo de hacer que algo "se vea bien", sino de que el código esté bien escrito, sea accesible y tenga significado. Eso es escribir HTML de forma profesional.</p>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-school">Centro de Bachillerato Tecnológico Industrial y de Servicios No. 144</p>
+    <p class="footer-specialty">Especialidad · Inteligencia Artificial</p>
+    <div class="footer-divider"></div>
+    <p class="footer-name">Judit Urbina Estrada &nbsp;·&nbsp; 2026</p>
+    <p class="footer-name" style="margin-top:0.3rem;">Profesor: Chirino Balcázar Jordy de Jesús</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = (i * 0.06) + 's';
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

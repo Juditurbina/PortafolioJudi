@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Python — Conceptos Generales</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --crema:       #f7f3ec;
+      --crema-osc:   #ede7da;
+      --beige:       #d9cfbc;
+      --beige-osc:   #b8ab96;
+      --verde:       #2d5a3d;
+      --verde-medio: #3d7a52;
+      --verde-claro: #6aab7e;
+      --verde-menta: #c8e6d0;
+      --verde-tenue: #e8f4ec;
+      --negro:       #1c1c1c;
+      --gris:        #6b6b6b;
+      --blanco:      #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--crema);
+      color: var(--negro);
+      font-size: 16px;
+    }
+
+    /* ───────── NAV ───────── */
+    .nav {
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--beige);
+      background: var(--crema);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--verde);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--gris);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--verde); }
+
+    /* ───────── HERO ───────── */
+    .hero {
+      padding: 90px 40px 80px;
+      max-width: 780px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--beige);
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--verde-medio);
+      background: var(--verde-tenue);
+      border: 1px solid var(--verde-menta);
+      padding: 5px 14px;
+      border-radius: 4px;
+      margin-bottom: 32px;
+      letter-spacing: 0.06em;
+    }
+    .hero-chip::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--verde-claro);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      color: var(--negro);
+      line-height: 1.05;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--verde);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--gris);
+      line-height: 1.8;
+      max-width: 520px;
+      font-weight: 300;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 36px;
+      padding-top: 36px;
+      border-top: 1px solid var(--beige);
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hero-meta-item .label {
+      font-size: 0.68rem;
+      font-family: 'DM Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--beige-osc);
+    }
+    .hero-meta-item .val {
+      font-size: 0.88rem;
+      color: var(--negro);
+      font-weight: 500;
+    }
+    .meta-sep { width: 1px; height: 32px; background: var(--beige); }
+
+    /* ───────── LAYOUT ───────── */
+    .layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      max-width: 1060px;
+      margin: 0 auto;
+      gap: 0;
+      min-height: 100vh;
+    }
+
+    /* ───────── SIDEBAR / ÍNDICE ───────── */
+    .sidebar {
+      border-right: 1px solid var(--beige);
+      padding: 48px 28px;
+      position: sticky;
+      top: 57px;
+      height: calc(100vh - 57px);
+      overflow-y: auto;
+    }
+    .sidebar-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--beige-osc);
+      margin-bottom: 18px;
+    }
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gris);
+      font-size: 0.82rem;
+      font-weight: 400;
+      padding: 7px 10px;
+      border-radius: 6px;
+      transition: background 0.18s, color 0.18s;
+      line-height: 1.3;
+    }
+    .sidebar nav a:hover {
+      background: var(--verde-tenue);
+      color: var(--verde);
+    }
+    .sidebar nav a .n {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--beige-osc);
+      min-width: 16px;
+    }
+
+    /* ───────── CONTENIDO ───────── */
+    .contenido {
+      padding: 60px 52px 100px;
+    }
+
+    /* ───────── SECCIÓN ───────── */
+    .sec {
+      margin-bottom: 72px;
+      scroll-margin-top: 80px;
+    }
+    .sec-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--verde-claro);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+    .sec h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 400;
+      color: var(--negro);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .sep-line {
+      width: 40px;
+      height: 2px;
+      background: var(--verde-claro);
+      border-radius: 2px;
+      margin-bottom: 22px;
+    }
+
+    /* ───────── TEXTO ───────── */
+    .txt {
+      font-size: 0.93rem;
+      color: var(--gris);
+      line-height: 1.9;
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+    .txt b, .txt strong { color: var(--negro); font-weight: 600; }
+
+    /* ───────── CALLOUT ───────── */
+    .callout {
+      background: var(--verde-tenue);
+      border-left: 3px solid var(--verde-claro);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin: 20px 0;
+      font-size: 0.86rem;
+      color: var(--verde);
+      line-height: 1.75;
+    }
+    .callout b { color: var(--verde); font-weight: 600; }
+
+    .callout-beige {
+      background: var(--crema-osc);
+      border-left: 3px solid var(--beige-osc);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin: 20px 0;
+      font-size: 0.86rem;
+      color: var(--negro);
+      line-height: 1.75;
+    }
+
+    /* ───────── CÓDIGO ───────── */
+    .code-wrap {
+      background: #111c14;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 24px 0;
+      border: 1px solid #1e3022;
+    }
+    .code-bar {
+      background: #0d160f;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #1e3022;
+    }
+    .dots { display: flex; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dr { background: #ff5f56; }
+    .dy { background: #ffbd2e; }
+    .dg { background: #27c93f; }
+    .fname {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.28);
+      letter-spacing: 0.08em;
+    }
+    .code-wrap pre {
+      padding: 20px 22px;
+      overflow-x: auto;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.9;
+      color: #c8e6d0;
+    }
+    .kw { color: #6aab7e; font-weight: 500; }
+    .fn { color: #a8d4b4; }
+    .st { color: #d4c9a0; }
+    .nm { color: #f5c842; }
+    .cm { color: #3d6048; font-style: italic; }
+    .op { color: #5a7a62; }
+    .bi { color: #8ecfa0; }
+    .cl { color: #b8dfc4; font-weight: 500; }
+
+    /* ───────── TARJETAS ───────── */
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--crema-osc);
+      border-radius: 10px;
+      padding: 18px 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      border-color: var(--verde-menta);
+      box-shadow: 0 4px 16px rgba(45,90,61,0.08);
+    }
+    .card-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--verde-medio);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .card p {
+      font-size: 0.82rem;
+      color: var(--gris);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .card p b { color: var(--negro); font-weight: 500; }
+
+    /* ───────── TABLA ───────── */
+    .t-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--crema-osc);
+      margin: 20px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    thead tr {
+      background: var(--verde);
+      color: white;
+    }
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      font-family: 'DM Sans', sans-serif;
+    }
+    tbody tr { border-bottom: 1px solid var(--crema-osc); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:nth-child(even) { background: var(--crema); }
+    tbody td { padding: 10px 16px; color: var(--negro); vertical-align: top; }
+    tbody td:first-child {
+      font-family: 'DM Mono', monospace;
+      color: var(--verde-medio);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    /* ───────── TIPOS CHIPS ───────── */
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .chip {
+      background: var(--blanco);
+      border: 1px solid var(--crema-osc);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .chip-name { font-family: 'DM Mono', monospace; font-size: 0.82rem; font-weight: 500; color: var(--verde); display: block; margin-bottom: 2px; }
+    .chip-ej   { font-family: 'DM Mono', monospace; font-size: 0.74rem; color: var(--beige-osc); display: block; margin-bottom: 6px; }
+    .chip-desc { font-size: 0.78rem; color: var(--gris); line-height: 1.55; font-weight: 300; }
+
+    /* ───────── TERMINAL OUTPUT ───────── */
+    .terminal {
+      background: #0d160f;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: #6aab7e;
+      line-height: 1.85;
+      margin-top: 10px;
+      border: 1px solid #1e3022;
+    }
+    .terminal .prompt { color: #3d7a52; }
+    .terminal .out    { color: #c8e6d0; }
+
+    /* ───────── SEPARADOR ───────── */
+    .sep {
+      width: 100%; height: 1px;
+      background: var(--crema-osc);
+      margin: 60px 0;
+    }
+
+    /* ───────── PIE ───────── */
+    footer {
+      background: var(--verde);
+      color: rgba(255,255,255,0.85);
+      padding: 48px 40px 32px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--verde-menta);
+      margin-bottom: 6px;
+      font-style: italic;
+    }
+    .footer-school {
+      font-size: 0.78rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .footer-esp {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--verde-claro);
+      margin-bottom: 20px;
+    }
+    .footer-div { width: 32px; height: 1px; background: rgba(255,255,255,0.2); margin: 18px auto; }
+    .footer-prof { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+    .footer-prof strong { color: var(--verde-menta); }
+    .footer-autor { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.8); }
+    .footer-copy { font-size: 0.68rem; color: rgba(255,255,255,0.25); margin-top: 20px; }
+
+    /* ───────── RESPONSIVE ───────── */
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .contenido { padding: 40px 24px 80px; }
+      .hero { padding: 60px 24px 60px; }
+      .nav { padding: 16px 24px; }
+    }
+    @media (max-width: 500px) {
+      .chips { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <span class="nav-logo">python.guide</span>
+    <a href="index.html" class="nav-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+      </svg>
+      Portafolio
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-chip">Tarea 5 · Cultura Digital 2</div>
+    <h1>Conceptos generales<br>de <em>Python</em></h1>
+    <p class="hero-desc">
+      El lenguaje de programación más popular del mundo. Aprende desde cero sus fundamentos: variables, funciones, clases, módulos y mucho más.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="label">Nivel</span>
+        <span class="val">Principiante</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="hero-meta-item">
+        <span class="label">Temas</span>
+        <span class="val">14 secciones</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="hero-meta-item">
+        <span class="label">Lenguaje</span>
+        <span class="val">Python 3.x</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="hero-meta-item">
+        <span class="label">Materia</span>
+        <span class="val">Cultura Digital 2</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYOUT DOS COLUMNAS -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-title">Contenido</div>
+      <nav>
+        <a href="#que-es"><span class="n">01</span> ¿Qué es Python?</a>
+        <a href="#sintaxis"><span class="n">02</span> Sintaxis básica</a>
+        <a href="#variables"><span class="n">03</span> Variables y tipos</a>
+        <a href="#operadores"><span class="n">04</span> Operadores</a>
+        <a href="#strings"><span class="n">05</span> Strings</a>
+        <a href="#condicionales"><span class="n">06</span> Condicionales</a>
+        <a href="#bucles"><span class="n">07</span> Bucles</a>
+        <a href="#listas"><span class="n">08</span> Listas y Dicts</a>
+        <a href="#funciones"><span class="n">09</span> Funciones</a>
+        <a href="#clases"><span class="n">10</span> Clases y POO</a>
+        <a href="#modulos"><span class="n">11</span> Módulos</a>
+        <a href="#errores"><span class="n">12</span> Errores</a>
+        <a href="#archivos"><span class="n">13</span> Archivos</a>
+        <a href="#builtins"><span class="n">14</span> Built-ins</a>
+      </nav>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="contenido">
+
+
+      <!-- 1 -->
+      <section class="sec" id="que-es">
+        <div class="sec-num">01 — Concepto fundamental</div>
+        <h2>¿Qué es Python?</h2>
+        <div class="sep-line"></div>
+        <p class="txt">
+          Imagina que quieres darle instrucciones a una computadora, pero en lugar de hablarle en binario le hablas en algo parecido al inglés. Eso es Python: un <strong>lenguaje de programación</strong> diseñado para que los humanos lo lean con facilidad.
+        </p>
+        <p class="txt">
+          Fue creado en 1991 por <strong>Guido van Rossum</strong> con una filosofía clara: el código debe ser legible, simple y elegante. Hoy es el lenguaje más popular del mundo.
+        </p>
+        <div class="grid2">
+          <div class="card"><span class="card-tag">🤖 Inteligencia Artificial</span><p>El lenguaje número 1 para IA y Machine Learning. TensorFlow y PyTorch están hechos en Python.</p></div>
+          <div class="card"><span class="card-tag">🌐 Desarrollo Web</span><p>Con Django y Flask puedes crear sitios y APIs completas desde el servidor.</p></div>
+          <div class="card"><span class="card-tag">📊 Ciencia de Datos</span><p>Analizar millones de datos y crear gráficas con pandas y matplotlib.</p></div>
+          <div class="card"><span class="card-tag">🤖 Automatización</span><p>Automatizar tareas repetitivas: archivos, correos, formularios web.</p></div>
+          <div class="card"><span class="card-tag">🎮 Videojuegos</span><p>Con pygame puedes crear tus propios videojuegos 2D desde cero.</p></div>
+          <div class="card"><span class="card-tag">🔒 Ciberseguridad</span><p>Muchas herramientas de seguridad y pentesting están escritas en Python.</p></div>
+        </div>
+        <div class="callout">
+          🌿 <b>¿Por qué es ideal para principiantes?</b> Su sintaxis se parece al inglés cotidiano y con una sola línea ya puedes hacer cosas útiles. Imprimir "Hola Mundo" en otros lenguajes toma 5 líneas. En Python: una.
+        </div>
+      </section>
+
+      <div class="sep"></div>
+
+      <!-- 2 -->
+      <section class="sec" id="sintaxis">
+        <div class="sec-num">02 — Punto de partida</div>
+        <h2>Sintaxis básica</h2>
+        <div class="sep-line"></div>
+        <p class="txt">La <strong>sintaxis</strong> son las reglas del lenguaje. En Python son pocas, pero muy importantes.</p>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="fname">mi-primer-programa.py</span></div>
+          <pre><span class="cm"># Esto es un comentario. Python lo ignora.</span>
+<span class="cm"># Úsalos para explicar tu código.</span>
+
+<span class="cm"># Imprimir texto en pantalla</span>
+<span class="bi">print</span><span class="op">(</span><span class="st">"¡Hola Mundo!"</span><span class="op">)</span>
+<span class="bi">print</span><span class="op">(</span><span class="st">"Esto es Python 🐍"</span><span class="op">)</span>
+
+<span class="cm"># Python usa INDENTACIÓN (4 espacios) en lugar de llaves { }</span>
+<span class="kw">if</span> <span class="nm">10</span> <span class="op">&gt;</span> <span class="nm">5</span><span class="op">:</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">"Diez es mayor que cinco"</span><span class="op">)</span>   <span class="cm"># ← 4 espacios</span>
+
+<span class="cm"># Distingue MAYÚSCULAS de minúsculas</span>
+nombre <span class="op">=</span> <span class="st">"Perlita"</span>
+Nombre <span class="op">=</span> <span class="st">"Otra"</span>   <span class="cm"># variable diferente</span></pre>
+        </div>
+        <div class="callout-beige">
+          ⚠️ <b>Regla de oro:</b> Python usa <b>4 espacios</b> de sangría para organizar bloques de código. Si te equivocas en esto, el programa da error. Es lo primero que debes interiorizar.
+        </div>
+      </section>
+
+      <div class="sep"></div>
+
+      <!-- 3 -->
+      <section class="sec" id="variables">
+        <div class="sec-num">03 — Guardar información</div>
+        <h2>Variables y Tipos de Datos</h2>
+        <div class="sep-line"></div>
+        <p class="txt">Una <strong>variable</strong> es como una cajita con nombre donde guardas información. Python detecta el tipo automáticamente — esto se llama <strong>tipado dinámico</strong>.</p>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="fname">variables.py</span></div>
+          <pre>nombre    <span class="op">=</span> <span class="st">"Perlita"</span>   <span class="cm"># str  → texto</span>
+edad      <span class="op">=</span> <span class="nm">17</span>          <span class="cm"># int  → entero</span>
+promedio  <span class="op">=</span> <span class="nm">9.5</span>         <span class="cm"># float → decimal</span>
+es_alumna <span class="op">=</span> <span class="kw">True</span>        <span class="cm"># bool → verdadero/falso</span>
+nada      <span class="op">=</span> <span class="kw">None</span>        <span class="cm"># NoneType → ausencia de valor</span>
+
+<span class="cm"># Ver el tipo de una variable</span>
+<span class="bi">print</span><span class="op">(</span><span class="bi">type</span><span class="op">(</span>nombre<span class="op">))</span>    <span class="cm"># &lt;class 'str'&gt;</span>
+<span class="bi">print</span><span class="op">(</span><span class="bi">type</span><span class="op">(</span>edad<span class="op">))</span>      <span class="cm"># &lt;class 'int'&gt;</span></pre>
+        </div>
+        <div class="chips">
+          <div class="chip"><span class="chip-name">int</span><span class="chip-ej">x = 42</span><span class="chip-desc">Número entero, positivo o negativo.</span></div>
+          <div class="chip"><span class="chip-name">float</span><span class="chip-ej">x = 3.14</span><span class="chip-desc">Número con decimales.</span></div>
+          <div class="chip"><span class="chip-name">str</span><span class="chip-ej">x = "Hola"</span><span class="chip-desc">Texto entre comillas.</span></div>
+          <div class="chip"><span class="chip-name">bool</span><span class="chip-ej">x = True</span><span class="chip-desc">Solo True o False.</span></div>
+          <div class="chip"><span class="chip-name">list</span><span class="chip-ej">x = [1,2,3]</span><span class="chip-desc">Lista ordenada y modificable.</span></div>
+          <div class="chip"><span class="chip-name">dict</span><span class="chip-ej">x = {"a":1}</span><span class="chip-desc">Pares clave → valor.</span></div>
+          <div class="chip"><span class="chip-name">tuple</span><span class="chip-ej">x = (1,2,3)</span><span class="chip-desc">Lista que no cambia.</span></div>
+          <div class="chip"><span class="chip-name">None</span><span class="chip-ej">x = None</span><span class="chip-desc">Representa "vacío".</span></div>
+        </div>
+      </section>
+
+      <div class="sep"></div>
+
+      <!-- 4 -->
+      <section class="sec" id="operadores">
+        <div class="sec-num">04 — Calcular y comparar</div>
+        <h2>Operadores</h2>
+        <div class="sep-line"></div>
+        <p class="txt">Símbolos para hacer cálculos, comparaciones y lógica.</p>
+        <div class="t-wrap">
+          <table>
+            <thead><tr><th>Tipo</th><th>Op.</th><th>¿Qué hace?</th><th>Ejemplo</th><th>Resultado</th></tr></thead>
+            <tbody>
+              <tr><td>+</td><td>Aritmético</td><td>Suma</td><td>5 + 3</td><td>8</td></tr>
+              <tr><td>-</td><td>Aritmético</td><td>Resta</td><td>10 - 4</td><td>6</td></tr>
+              <tr><td>*</td><td>Aritmético</td><td>Multiplicación</td><td>3 * 4</td><td>12</td></tr>
+              <tr><td>/</td><td>Aritmético</td><td>División (da float)</td><td>10 / 3</td><td>3.333…</td></tr>
+              <tr><td>//</td><td>Aritmético</td><td>División entera</td><td>10 // 3</td><td>3</td></tr>
+              <tr><td>%</td><td>Aritmético</td><td>Residuo (módulo)</td><td>10 % 3</td><td>1</td></tr>
+              <tr><td>**</td><td>Aritmético</td><td>Potencia</td><td>2 ** 8</td><td>256</td></tr>
+              <tr><td>==</td><td>Comparación</td><td>¿Son iguales?</td><td>5 == 5</td><td>True</td></tr>
+              <tr><td>!=</td><td>Comparación</td><td>¿Son diferentes?</td><td>5 != 3</td><td>True</td></tr>
+              <tr><td>and</td><td>Lógico</td><td>Ambas condiciones True</td><td>True and False</td><td>False</td></tr>
+              <tr><td>or</td><td>Lógico</td><td>Al menos una True</td><td>True or False</td><td>True</td></tr>
+              <tr><td>not</td><td>Lógico</td><td>Invierte el booleano</td><td>not True</td><td>False</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          🌿 <b>= vs ==</b> — Un igual <b>=</b> asigna un valor. Doble igual <b>==</b> compara. Confundirlos es el error más común al principio.
+        </div>
+      </section>
+
+      <div class="sep"></div>
+
+      <!-- 5 -->
+      <section class="sec" id="strings">
+        <div class="sec-num">05 — Trabajar con texto</div>
+        <h2>Cadenas de Texto (Strings)</h2>
+        <div class="sep-line"></div>
+        <p class="txt">Los strings son uno de los tipos más usados. Python ofrece docenas de herramientas para manipularlos.</p>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="fname">strings.py</span></div>
+          <pre>nombre   <span class="op">=</span> <span class="st">"Perla"</span>
+apellido <span class="op">=</span> <span class="st">"Culebro"</span>
+
+<span class="cm"># Concatenar con +</span>
+completo <span class="op">=</span> nombre <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> apellido   <span class="cm"># "Perla Culebro"</span>
+
+<span class="cm"># f-strings: forma moderna de insertar variables</span>
+edad <span class="op">=</span> <span class="nm">17</span>
+<span class="bi">print</span><span class="op">(</span><span class="st">f"Me llamo </span><span class="op">{</span>nombre<span class="op">}</span><span class="st"> y tengo </span><span class="op">{</span>edad<span class="op">}</span><span class="st"> años"</span><span class="op">)</span>
+
+<span class="cm"># Métodos útiles</span>
+s <span class="op">=</span> <span class="st">"  Hola Mundo  "</span>
+s<span class="op">.</span><span class="fn">upper</span><span class="op">()</span>              <span class="cm"># "HOLA MUNDO"</span>
+s<span class="op">.</span><span class="fn">lower</span><span class="op">()</span>              <span class="cm"># "hola mundo"</span>
+s<span class="op">.</span><span class="fn">strip</span><span class="op">()</span>              <span class="cm"># "Hola Mundo" (quita espacios)</span>
+s<span class="op">.</span><span class="fn">replace</span><span class="op">(</span><span class="st">"Mundo"</span><span class="op">,</span> <span class="st">"Python"</span><span class="op">)</span>   <span class="cm"># "Hola Python"</span>
+<span class="bi">len</span><span class="op">(</span><span class="st">"Python"</span><span class="op">)</span>           <span class="cm"># 6</span>
+<span class="st">"Python"</span><span class="op">[</span><span class="nm">0</span><span class="op">]</span>            <span class="cm"># "P"</span>
+<span class="st">"Python"</span><span class="op">[</span><span class="nm">0</span><span class="op">:</span><span class="nm">3</span><span class="op">]</span>          <span class="cm"># "Pyt"</span></pre>
+        </div>
+      </section>
+
+      <div class="sep"></div>
+
+      <!-- 6 -->
+      <section class="sec" id="condicionales">
+        <div class="sec-num">06 — Tomar decisiones</div>
+        <h2>Condicionales — if / elif / else</h2>
+        <div class="sep-line"></div>
+        <p class="txt">Los condicionales permiten que tu programa <strong>tome decisiones</strong> según si se cumple o no una condición.</p>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="fname">condicionales.py</span></div>
+          <pre>calificacion <span class="op">=</span> <span class="nm">8.5</span>
+
+<span class="kw">if</span> calificacion <span class="op">&gt;=</span> <span class="nm">9</span><span class="op">:</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">"Excelente 🌟"</span><span class="op">)</span>
+<span class="kw">elif</span> calificacion <span class="op">&gt;=</span> <span class="nm">7</span><span class="op">:</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">"Bien 👍"</span><span class="op">)</span>
+<span class="kw">elif</span> calificacion <span class="op">&gt;=</span> <span class="nm">6</span><span class="op">:</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">"Suficiente"</span><span class="op">)</span>
+<span class="kw">else</span><span class="op">:</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">"Reprobado ❌"</span><span class="op">)</span>
+
+<span class="cm"># Con lógica combinada</span>
+edad <span class="op">=</span> <span class="nm">17</span>
+tiene_permiso <span class="op">=</span> <span class="kw">True</span>
+<span class="kw">if</span> edad <span class="op">&gt;=</span> <span class="nm">18</span> <span class="kw">or</span> tiene_permiso<span class="op">:</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">"Puede entrar"</span><span class="op">)</span>
+
+<span class="cm"># Condicional en una línea (ternario)</span>
+mensaje <span class="op">=</span> <span class="st">"Mayor"</span> <span class="kw">if</span> edad <span class="op">&gt;=</span> <span class="nm">18</span> <span class="kw">else</span> <span class="st">"Menor"</span></pre>
+        </div>
+      </section>
+
+      <div class="sep"></div>
+
+      <!-- 7 -->
+      <section class="sec" id="bucles">
+        <div class="sec-num">07 — Repetir acciones</div>
+        <h2>Bucles — for y while</h2>
+        <div class="sep-line"></div>
+        <p class="txt">Un <strong>bucle</strong> repite un bloque de código. Sin bucles tendrías que escribir la misma instrucción mil veces.</p>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="fname">bucles.py</span></div>
+          <pre><span class="cm"># FOR: recorre una secuencia</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span><span class="op">(</span><span class="nm">5</span><span class="op">):</span>
+    <span class="bi">print</span><span class="op">(</span>i<span class="op">)</span>   <span class="cm"># 0, 1, 2, 3, 4</span>
+
+frutas <span class="op">=</span> <span class="op">[</span><span class="st">"mango"</span><span class="op">,</span> <span class="st">"papaya"</span><span class="op">,</span> <span class="st">"plátano"</span><span class="op">]</span>
+<span class="kw">for</span> fruta <span class="kw">in</span> frutas<span class="op">:</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">f"Me gusta el </span><span class="op">{</span>fruta<span class="op">}</span><span class="st">"</span><span class="op">)</span>
+
+<span class="cm"># range(inicio, fin, paso)</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span><span class="op">(</span><span class="nm">0</span><span class="op">,</span> <span class="nm">10</span><span class="op">,</span> <span class="nm">2</span><span class="op">):</span>   <span class="cm"># 0, 2, 4, 6, 8</span>
+    <span class="bi">print</span><span class="op">(</span>i<span class="op">)</span>
+
+<span class="cm"># WHILE: repite mientras la condición sea True</span>
+contador <span class="op">=</span> <span class="nm">1</span>
+<span class="kw">while</span> contador <span class="op">&lt;=</span> <span class="nm">5</span><span class="op">:</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">f"Vuelta </span><span class="op">{</span>contador<span class="op">}</span><span class="st">"</span><span class="op">)</span>
+    contador <span class="op">+=</span> <span class="nm">1</span>
+
+<span class="cm"># break → sale del bucle | continue → salta iteración</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span><span class="op">(</span><span class="nm">10</span><span class="op">):</span>
+    <span class="kw">if</span> i <span class="op">==</span> <span class="nm">5</span><span class="op">:</span> <span class="kw">break</span>
+    <span class="bi">print</span><span class="op">(</span>i<span class="op">)</span>   <span class="cm"># imprime 0–4</span></pre>
+        </div>
+      </section>
+
+      <div class="sep"></div>
+
+      <!-- 8 -->
+      <section class="sec" id="listas">
+        <div class="sec-num">08 — Colecciones de datos</div>
+        <h2>Listas, Tuplas y Diccionarios</h2>
+        <div class="sep-line"></div>
+        <p class="txt">Estructuras para <strong>guardar varios datos juntos</strong>, cada una con sus características.</p>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="fname">colecciones.py</span></div>
+          <pre><span class="cm"># LISTA [ ] — modificable, ordenada</span>
+materias <span class="op">=</span> <span class="op">[</span><span class="st">"Matemáticas"</span><span class="op">,</span> <span class="st">"Cultura Digital"</span><span class="op">]</span>
+materias<span class="op">.</span><span class="fn">append</span><span class="op">(</span><span class="st">"Python"</span><span class="op">)</span>    <span class="cm"># agregar</span>
+materias<span class="op">.</span><span class="fn">remove</span><span class="op">(</span><span class="st">"Matemáticas"</span><span class="op">)</span>  <span class="cm"># eliminar</span>
+<span class="bi">print</span><span class="op">(</span>materias<span class="op">[</span><span class="nm">0</span><span class="op">])</span>   <span class="cm"># primer elemento</span>
+<span class="bi">print</span><span class="op">(</span>materias<span class="op">[-</span><span class="nm">1</span><span class="op">])</span>  <span class="cm"># último elemento</span>
+
+<span class="cm"># TUPLA ( ) — NO modificable</span>
+coords <span class="op">=</span> <span class="op">(</span><span class="nm">16.74</span><span class="op">,</span> <span class="op">-</span><span class="nm">93.11</span><span class="op">)</span>  <span class="cm"># Tuxtla Gutiérrez</span>
+lat<span class="op">,</span> lon <span class="op">=</span> coords           <span class="cm"># desempaquetar</span>
+
+<span class="cm"># DICCIONARIO { } — clave: valor</span>
+alumna <span class="op">= {</span>
+    <span class="st">"nombre"</span><span class="op">:</span>  <span class="st">"Perla"</span><span class="op">,</span>
+    <span class="st">"edad"</span><span class="op">:</span>    <span class="nm">17</span><span class="op">,</span>
+    <span class="st">"escuela"</span><span class="op">:</span> <span class="st">"CBTis 144"</span>
+<span class="op">}</span>
+<span class="bi">print</span><span class="op">(</span>alumna<span class="op">[</span><span class="st">"nombre"</span><span class="op">])</span>     <span class="cm"># Perla</span>
+alumna<span class="op">[</span><span class="st">"edad"</span><span class="op">]</span> <span class="op">=</span> <span class="nm">18</span>        <span class="cm"># modificar</span>
+alumna<span class="op">[</span><span class="st">"grado"</span><span class="op">]</span> <span class="op">=</span> <span class="nm">3</span>        <span class="cm"># agregar clave</span></pre>
+        </div>
+        <div class="t-wrap">
+          <table>
+            <thead><tr><th>Colección</th><th>Sintaxis</th><th>¿Modificable?</th><th>¿Duplicados?</th></tr></thead>
+            <tbody>
+              <tr><td>list</td><td>[ ]</td><td>✅ Sí</td><td>✅ Sí</td></tr>
+              <tr><td>tuple</td><td>( )</td><td>❌ No</td><td>✅ Sí</td></tr>
+              <tr><td>dict</td><td>{ clave: valor }</td><td>✅ Sí</td><td>❌ Claves únicas</td></tr>
+              <tr><td>set</td><td>{ }</td><td>✅ Sí</td><td>❌ No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="sep"></div>
+
+      <!-- 9 -->
+      <section class="sec" id="funciones">
+        <div class="sec-num">09 — Organizar el código</div>
+        <h2>Funciones</h2>
+        <div class="sep-line"></div>
+        <p class="txt">Una <strong>función</strong> es un bloque de código con nombre que puedes reutilizar cuantas veces quieras. Es la base de la organización.</p>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="fname">funciones.py</span></div>
+          <pre><span class="cm"># Función simple</span>
+<span class="kw">def</span> <span class="fn">saludar</span><span class="op">():</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">"¡Hola!"</span><span class="op">)</span>
+
+saludar<span class="op">()</span>   <span class="cm"># llamarla</span>
+
+<span class="cm"># Con parámetros</span>
+<span class="kw">def</span> <span class="fn">saludar_a</span><span class="op">(</span>nombre<span class="op">):</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">f"¡Hola, </span><span class="op">{</span>nombre<span class="op">}</span><span class="st">!"</span><span class="op">)</span>
+
+<span class="cm"># Con return (devuelve un valor)</span>
+<span class="kw">def</span> <span class="fn">sumar</span><span class="op">(</span>a<span class="op">,</span> b<span class="op">):</span>
+    <span class="kw">return</span> a <span class="op">+</span> b
+
+total <span class="op">=</span> sumar<span class="op">(</span><span class="nm">8</span><span class="op">,</span> <span class="nm">7</span><span class="op">)</span>   <span class="cm"># 15</span>
+
+<span class="cm"># Parámetro con valor por defecto</span>
+<span class="kw">def</span> <span class="fn">presentarse</span><span class="op">(</span>nombre<span class="op">,</span> escuela<span class="op">=</span><span class="st">"CBTis 144"</span><span class="op">):</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">f"Soy </span><span class="op">{</span>nombre<span class="op">}</span><span class="st"> de </span><span class="op">{</span>escuela<span class="op">}</span><span class="st">"</span><span class="op">)</span>
+
+<span class="cm"># Lambda: función de una sola línea</span>
+cuadrado <span class="op">=</span> <span class="kw">lambda</span> x<span class="op">:</span> x <span class="op">**</span> <span class="nm">2</span>
+<span class="bi">print</span><span class="op">(</span>cuadrado<span class="op">(</span><span class="nm">5</span><span class="op">))</span>   <span class="cm"># 25</span></pre>
+        </div>
+        <div class="callout">
+          ♻️ <b>Principio DRY:</b> Don't Repeat Yourself. Si copias y pegas el mismo código, es señal de que necesitas una función.
+        </div>
+      </section>
+
+      <div class="sep"></div>
+
+      <!-- 10 -->
+      <section class="sec" id="clases">
+        <div class="sec-num">10 — Programación Orientada a Objetos</div>
+        <h2>Clases y Objetos</h2>
+        <div class="sep-line"></div>
+        <p class="txt">Las <strong>clases</strong> son moldes para crear objetos. Agrupan datos (atributos) y acciones (métodos) relacionados en un solo lugar.</p>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="fname">clases.py</span></div>
+          <pre><span class="kw">class</span> <span class="cl">Alumna</span><span class="op">:</span>
+    <span class="kw">def</span> <span class="fn">__init__</span><span class="op">(</span>self<span class="op">,</span> nombre<span class="op">,</span> edad<span class="op">,</span> escuela<span class="op">):</span>
+        self<span class="op">.</span>nombre  <span class="op">=</span> nombre
+        self<span class="op">.</span>edad    <span class="op">=</span> edad
+        self<span class="op">.</span>escuela <span class="op">=</span> escuela
+
+    <span class="kw">def</span> <span class="fn">presentarse</span><span class="op">(</span>self<span class="op">):</span>
+        <span class="bi">print</span><span class="op">(</span><span class="st">f"Hola, soy </span><span class="op">{</span>self<span class="op">.</span>nombre<span class="op">}</span><span class="st">, </span><span class="op">{</span>self<span class="op">.</span>edad<span class="op">}</span><span class="st"> años"</span><span class="op">)</span>
+
+    <span class="kw">def</span> <span class="fn">estudiar</span><span class="op">(</span>self<span class="op">,</span> materia<span class="op">):</span>
+        <span class="bi">print</span><span class="op">(</span><span class="st">f"</span><span class="op">{</span>self<span class="op">.</span>nombre<span class="op">}</span><span class="st"> estudia </span><span class="op">{</span>materia<span class="op">}</span><span class="st">"</span><span class="op">)</span>
+
+<span class="cm"># Crear objetos</span>
+perlita <span class="op">=</span> <span class="cl">Alumna</span><span class="op">(</span><span class="st">"Perla"</span><span class="op">,</span> <span class="nm">17</span><span class="op">,</span> <span class="st">"CBTis 144"</span><span class="op">)</span>
+perlita<span class="op">.</span><span class="fn">presentarse</span><span class="op">()</span>
+perlita<span class="op">.</span><span class="fn">estudiar</span><span class="op">(</span><span class="st">"Python"</span><span class="op">)</span></pre>
+        </div>
+        <div class="t-wrap">
+          <table>
+            <thead><tr><th>Concepto</th><th>¿Qué es?</th></tr></thead>
+            <tbody>
+              <tr><td>Clase</td><td>El molde o plantilla que define atributos y métodos.</td></tr>
+              <tr><td>Objeto</td><td>Ejemplar creado a partir de una clase.</td></tr>
+              <tr><td>Atributo</td><td>Variable que pertenece al objeto (nombre, edad…).</td></tr>
+              <tr><td>Método</td><td>Función que pertenece al objeto (presentarse, estudiar…).</td></tr>
+              <tr><td>self</td><td>Referencia al propio objeto. Va en todos los métodos.</td></tr>
+              <tr><td>__init__</td><td>Constructor. Se ejecuta al crear el objeto.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="sep"></div>
+
+      <!-- 11 -->
+      <section class="sec" id="modulos">
+        <div class="sec-num">11 — Superpoderes incluidos</div>
+        <h2>Módulos y Librerías</h2>
+        <div class="sep-line"></div>
+        <p class="txt">Python trae miles de módulos listos para usar. Instala paquetes externos con <strong>pip install nombre</strong>.</p>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="fname">modulos.py</span></div>
+          <pre><span class="kw">import</span> math
+<span class="kw">import</span> random
+<span class="kw">import</span> datetime
+
+math<span class="op">.</span>sqrt<span class="op">(</span><span class="nm">25</span><span class="op">)</span>            <span class="cm"># 5.0</span>
+math<span class="op">.</span>pi                  <span class="cm"># 3.14159…</span>
+random<span class="op">.</span>randint<span class="op">(</span><span class="nm">1</span><span class="op">,</span> <span class="nm">6</span><span class="op">)</span>    <span class="cm"># dado del 1 al 6</span>
+datetime<span class="op">.</span>date<span class="op">.</span>today<span class="op">()</span>   <span class="cm"># fecha de hoy</span>
+
+<span class="cm"># Importar solo lo que necesitas</span>
+<span class="kw">from</span> math <span class="kw">import</span> sqrt<span class="op">,</span> pi
+<span class="bi">print</span><span class="op">(</span>sqrt<span class="op">(</span><span class="nm">144</span><span class="op">))</span>   <span class="cm"># 12.0</span></pre>
+        </div>
+        <div class="grid2">
+          <div class="card"><span class="card-tag">NumPy</span><p>Cálculos matemáticos y matrices. Base de la ciencia de datos.</p></div>
+          <div class="card"><span class="card-tag">Pandas</span><p>Manipular tablas de datos como Excel, pero en código.</p></div>
+          <div class="card"><span class="card-tag">Matplotlib</span><p>Crear gráficas: barras, líneas, pastel, mapas de calor.</p></div>
+          <div class="card"><span class="card-tag">Requests</span><p>Conectar tu programa con APIs e internet.</p></div>
+          <div class="card"><span class="card-tag">TensorFlow</span><p>Crear modelos de Inteligencia Artificial y redes neuronales.</p></div>
+          <div class="card"><span class="card-tag">Flask</span><p>Crear aplicaciones y APIs web ligeras y rápidas.</p></div>
+        </div>
+      </section>
+
+      <div class="sep"></div>
+
+      <!-- 12 -->
+      <section class="sec" id="errores">
+        <div class="sec-num">12 — Programación defensiva</div>
+        <h2>Manejo de Errores — try / except</h2>
+        <div class="sep-line"></div>
+        <p class="txt">Los errores son inevitables. Con <strong>try / except</strong> los "atrapa" para que el programa no se caiga.</p>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="fname">errores.py</span></div>
+          <pre><span class="kw">try</span><span class="op">:</span>
+    numero    <span class="op">=</span> <span class="bi">int</span><span class="op">(</span><span class="bi">input</span><span class="op">(</span><span class="st">"Dame un número: "</span><span class="op">))</span>
+    resultado <span class="op">=</span> <span class="nm">100</span> <span class="op">/</span> numero
+    <span class="bi">print</span><span class="op">(</span>resultado<span class="op">)</span>
+<span class="kw">except</span> <span class="cl">ValueError</span><span class="op">:</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">"❌ Eso no es un número"</span><span class="op">)</span>
+<span class="kw">except</span> <span class="cl">ZeroDivisionError</span><span class="op">:</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">"❌ No se divide entre cero"</span><span class="op">)</span>
+<span class="kw">else</span><span class="op">:</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">"✅ Sin errores"</span><span class="op">)</span>
+<span class="kw">finally</span><span class="op">:</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">"Este bloque siempre se ejecuta"</span><span class="op">)</span></pre>
+        </div>
+      </section>
+
+      <div class="sep"></div>
+
+      <!-- 13 -->
+      <section class="sec" id="archivos">
+        <div class="sec-num">13 — Persistencia de datos</div>
+        <h2>Leer y Escribir Archivos</h2>
+        <div class="sep-line"></div>
+        <p class="txt">Python puede <strong>leer y escribir archivos</strong> para guardar información que persista aunque el programa se cierre.</p>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="fname">archivos.py</span></div>
+          <pre><span class="cm"># Escribir (crea el archivo si no existe)</span>
+<span class="kw">with</span> <span class="bi">open</span><span class="op">(</span><span class="st">"notas.txt"</span><span class="op">,</span> <span class="st">"w"</span><span class="op">)</span> <span class="kw">as</span> f<span class="op">:</span>
+    f<span class="op">.</span><span class="fn">write</span><span class="op">(</span><span class="st">"Mi primera nota\n"</span><span class="op">)</span>
+
+<span class="cm"># Leer todo el archivo</span>
+<span class="kw">with</span> <span class="bi">open</span><span class="op">(</span><span class="st">"notas.txt"</span><span class="op">,</span> <span class="st">"r"</span><span class="op">)</span> <span class="kw">as</span> f<span class="op">:</span>
+    contenido <span class="op">=</span> f<span class="op">.</span><span class="fn">read</span><span class="op">()</span>
+    <span class="bi">print</span><span class="op">(</span>contenido<span class="op">)</span>
+
+<span class="cm"># Agregar sin borrar lo existente</span>
+<span class="kw">with</span> <span class="bi">open</span><span class="op">(</span><span class="st">"notas.txt"</span><span class="op">,</span> <span class="st">"a"</span><span class="op">)</span> <span class="kw">as</span> f<span class="op">:</span>
+    f<span class="op">.</span><span class="fn">write</span><span class="op">(</span><span class="st">"Nueva línea\n"</span><span class="op">)</span></pre>
+        </div>
+        <div class="callout-beige">
+          💡 <b>with open()</b> cierra el archivo automáticamente al terminar el bloque, incluso si ocurre un error. Siempre usa esta forma.
+        </div>
+      </section>
+
+      <div class="sep"></div>
+
+      <!-- 14 -->
+      <section class="sec" id="builtins">
+        <div class="sec-num">14 — Herramientas listas</div>
+        <h2>Funciones Built-in más útiles</h2>
+        <div class="sep-line"></div>
+        <p class="txt">Funciones disponibles sin importar nada. Las más usadas en el día a día.</p>
+        <div class="t-wrap">
+          <table>
+            <thead><tr><th>Función</th><th>¿Qué hace?</th><th>Ejemplo</th><th>Resultado</th></tr></thead>
+            <tbody>
+              <tr><td>print()</td><td>Muestra en pantalla</td><td>print("Hola")</td><td>Hola</td></tr>
+              <tr><td>input()</td><td>Pide datos al usuario</td><td>input("¿Nombre?")</td><td>(espera)</td></tr>
+              <tr><td>len()</td><td>Longitud de string o lista</td><td>len("Python")</td><td>6</td></tr>
+              <tr><td>type()</td><td>Tipo de dato</td><td>type(3.14)</td><td>float</td></tr>
+              <tr><td>int()</td><td>Convierte a entero</td><td>int("42")</td><td>42</td></tr>
+              <tr><td>float()</td><td>Convierte a decimal</td><td>float("3.14")</td><td>3.14</td></tr>
+              <tr><td>str()</td><td>Convierte a texto</td><td>str(100)</td><td>"100"</td></tr>
+              <tr><td>range()</td><td>Secuencia de números</td><td>range(0,5)</td><td>0,1,2,3,4</td></tr>
+              <tr><td>max() / min()</td><td>Máximo / Mínimo</td><td>max([3,1,7])</td><td>7</td></tr>
+              <tr><td>sum()</td><td>Suma de lista</td><td>sum([1,2,3])</td><td>6</td></tr>
+              <tr><td>sorted()</td><td>Lista ordenada</td><td>sorted([3,1,2])</td><td>[1,2,3]</td></tr>
+              <tr><td>enumerate()</td><td>Itera con índice</td><td>enumerate(["a","b"])</td><td>(0,"a")…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mini proyecto final -->
+        <p class="txt" style="margin-top: 32px;"><strong>Mini proyecto final</strong> — todo lo aprendido en un programa real:</p>
+        <div class="code-wrap">
+          <div class="code-bar"><div class="dots"><div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div></div><span class="fname">promedio.py</span></div>
+          <pre><span class="kw">def</span> <span class="fn">calcular_promedio</span><span class="op">(</span>califs<span class="op">):</span>
+    <span class="kw">return</span> <span class="bi">sum</span><span class="op">(</span>califs<span class="op">) /</span> <span class="bi">len</span><span class="op">(</span>califs<span class="op">)</span> <span class="kw">if</span> califs <span class="kw">else</span> <span class="nm">0</span>
+
+<span class="kw">def</span> <span class="fn">clasificar</span><span class="op">(</span>p<span class="op">):</span>
+    <span class="kw">if</span>   p <span class="op">&gt;=</span> <span class="nm">9</span><span class="op">:</span> <span class="kw">return</span> <span class="st">"Excelente 🌟"</span>
+    <span class="kw">elif</span> p <span class="op">&gt;=</span> <span class="nm">7</span><span class="op">:</span> <span class="kw">return</span> <span class="st">"Bien 👍"</span>
+    <span class="kw">elif</span> p <span class="op">&gt;=</span> <span class="nm">6</span><span class="op">:</span> <span class="kw">return</span> <span class="st">"Suficiente"</span>
+    <span class="kw">else</span><span class="op">:</span>        <span class="kw">return</span> <span class="st">"Reprobado ❌"</span>
+
+alumnas <span class="op">= {</span>
+    <span class="st">"Perla"</span><span class="op">:</span>  <span class="op">[</span><span class="nm">9.5</span><span class="op">,</span> <span class="nm">8.0</span><span class="op">,</span> <span class="nm">10</span><span class="op">,</span> <span class="nm">9.0</span><span class="op">],</span>
+    <span class="st">"Ana"</span><span class="op">:</span>    <span class="op">[</span><span class="nm">7.0</span><span class="op">,</span>  <span class="nm">6.5</span><span class="op">,</span>  <span class="nm">8</span><span class="op">,</span> <span class="nm">7.5</span><span class="op">],</span>
+    <span class="st">"Sofía"</span><span class="op">:</span>  <span class="op">[</span><span class="nm">10</span><span class="op">,</span>    <span class="nm">10</span><span class="op">,</span>  <span class="nm">9</span><span class="op">,</span> <span class="nm">9.5</span><span class="op">],</span>
+<span class="op">}</span>
+<span class="kw">for</span> nombre<span class="op">,</span> califs <span class="kw">in</span> alumnas<span class="op">.</span><span class="fn">items</span><span class="op">():</span>
+    p <span class="op">=</span> calcular_promedio<span class="op">(</span>califs<span class="op">)</span>
+    <span class="bi">print</span><span class="op">(</span><span class="st">f"</span><span class="op">{</span>nombre<span class="op">}</span><span class="st">: </span><span class="op">{</span>p<span class="op">:.1f}</span><span class="st"> → </span><span class="op">{</span>clasificar<span class="op">(</span>p<span class="op">)}</span><span class="st">"</span><span class="op">)</span></pre>
+        </div>
+        <div class="terminal">
+          <span class="prompt">$ python promedio.py</span><br>
+          <span class="out">Perla:  9.1 → Excelente 🌟</span><br>
+          <span class="out">Ana:    7.2 → Bien 👍</span><br>
+          <span class="out">Sofía:  9.6 → Excelente 🌟</span>
+        </div>
+
+        <div class="callout" style="margin-top: 32px;">
+          🌿 <b>Conclusión:</b> Con lo aprendido aquí tienes los cimientos de Python. Variables, condicionales, bucles, listas, funciones, clases y módulos son el 90% de lo que usarás en proyectos reales. La clave es practicar escribiendo código todos los días.
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- PIE -->
+  <footer>
+    <div class="footer-logo">Portafolio Digital</div>
+    <div class="footer-school">Centro de Bachillerato Tecnológico Industrial y de Servicios No. 144</div>
+    <div class="footer-esp">Especialidad: Inteligencia Artificial</div>
+    <div class="footer-div"></div>
+    <div class="footer-prof">Profesor: <strong>Chirino Balcázar Jordy de Jesús</strong></div>
+    <div class="footer-autor">Judit Urbina Estrada</div>
+    <div class="footer-div"></div>
+    <div class="footer-copy">© 2026 – Cultura Digital 2 · CBTis 144</div>
+  </footer>
+
+</body>
+</html>
